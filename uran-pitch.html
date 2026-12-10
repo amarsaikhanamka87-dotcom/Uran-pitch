@@ -10,15 +10,15 @@
 <style>
   /* Editorial atelier deck: bone paper, ink, oxblood thread. 1600×900 stage scaled to fit. */
   :root {
-    --bone: #f2ece2;
+    --bone: #f4efe4;
     --paper: #e8dfd1;
     --kraft: #d6bf9c;
-    --ink: #1a1512;
-    --ink-2: #4a3f37;
+    --ink: #131a2e;
+    --ink-2: #3a4058;
     --muted: #8a7b6e;
-    --oxblood: #6b1d26;
-    --thread: #b3332b;
-    --gold: #b8925a;
+    --oxblood: #1f3f86;
+    --thread: #b8262f;
+    --gold: #c49a3a;
     --line: rgba(26, 21, 18, 0.14);
     --f-display: "Cormorant Garamond", "Didot", Georgia, serif;
     --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
@@ -52,7 +52,7 @@
   .slide.ink { background: var(--ink); color: var(--bone); }
   .slide.clear { background: transparent; }
   body.no3d .slide.clear { background: radial-gradient(120% 90% at 70% 40%, #f7f1e7, #e4d8c6); }
-  body.no3d .slide.clear.finale { background: radial-gradient(120% 90% at 50% 40%, #7a2530, #3b0f15); }
+  body.no3d .slide.clear.finale { background: radial-gradient(120% 90% at 50% 40%, #2a4d9a, #0f1a3d); }
 
   /* grain overlay */
   .slide::after {
@@ -72,10 +72,10 @@
 
   /* ---------- type ---------- */
   .label { font: 500 14px/1.2 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--thread); }
-  .ink .label { color: #e08a72; }
+  .ink .label { color: #e2b860; }
   .display { font-family: var(--f-display); font-weight: 500; letter-spacing: -0.02em; line-height: 0.95; }
   .display em { font-style: italic; color: var(--oxblood); }
-  .ink .display em { color: #e9a38c; }
+  .ink .display em { color: #e8c46a; }
   h2.display { font-size: 84px; }
   .lede { font-size: 26px; line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
   .ink .lede { color: rgba(242, 236, 226, 0.72); }
@@ -107,7 +107,7 @@
           border: 1px solid var(--line); font: 500 14px/1 var(--f-mono); letter-spacing: 0.06em; }
   .ink .chip { border-color: rgba(242,236,226,.22); color: rgba(242,236,226,.85); }
   .sticker { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--oxblood); color: var(--bone);
-             font: italic 500 34px/1 var(--f-display); transform: rotate(-4deg); box-shadow: 0 18px 30px -16px rgba(107,29,38,.7); }
+             font: italic 500 34px/1 var(--f-display); transform: rotate(-4deg); box-shadow: 0 18px 30px -16px rgba(31,63,134,.6); }
   .arrow { font: 300 64px/1 var(--f-display); color: var(--muted); }
 
   /* ---------- reveal ---------- */
@@ -146,17 +146,17 @@
   /* ---------- 03 why ---------- */
   .why h2 { margin-bottom: 44px; }
   .why .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .why .card { background: #241e1a; border: 1px solid rgba(242,236,226,.08); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
+  .why .card { background: #1c2540; border: 1px solid rgba(242,236,226,.08); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
   .why .card .img { height: 220px; position: relative; }
   .why .card .img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.02); }
-  .why .card .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, #241e1a); }
+  .why .card .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, #1c2540); }
   .why .card .body { padding: 6px 26px 26px; }
-  .why .card .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e08a72; }
+  .why .card .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e2b860; }
   .why .card .big { font: 500 58px/1 var(--f-display); margin: 14px 0 12px; }
   .why .card .big.sm { font-size: 38px; line-height: 1.05; }
   .why .card .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .why .verdict { margin-top: 34px; font: italic 500 34px/1.2 var(--f-display); color: rgba(242,236,226,.9); }
-  .why .verdict b { font-style: normal; color: #e9a38c; font-weight: 600; }
+  .why .verdict b { font-style: normal; color: #e8c46a; font-weight: 600; }
 
   /* ---------- 04 research ---------- */
   .research { display: grid; grid-template-columns: 640px 1fr; gap: 90px; align-items: center; }
@@ -200,7 +200,7 @@
   .measure .row span:first-child { color: rgba(242,236,226,.6); }
   .measure .row span:last-child { text-align: right; font-size: 20px; }
   .measure .bar { height: 6px; border-radius: 3px; background: rgba(242,236,226,.12); overflow: hidden; }
-  .measure .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #e9a38c); border-radius: 3px; transition: width 1.2s var(--ease); }
+  .measure .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #e8c46a); border-radius: 3px; transition: width 1.2s var(--ease); }
   .shown .measure .bar i { width: var(--w); }
   .measure .u { font: 500 12px/1.5 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(242,236,226,.45); }
   #zone-assemble { flex: 1; border: 1.5px dashed rgba(26,21,18,.35); border-radius: 24px; position: relative; }
@@ -224,7 +224,7 @@
   .startup h2 { font-size: 78px; margin: 22px 0 0; }
   .startup .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
   .startup .designs .pin { height: 290px; border-radius: 20px; }
-  .matrix { background: #241e1a; border-radius: 28px; padding: 36px; border: 1px solid rgba(242,236,226,.08); }
+  .matrix { background: #1c2540; border-radius: 28px; padding: 36px; border: 1px solid rgba(242,236,226,.08); }
   .matrix .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
   .matrix .top span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,226,.55); }
   .matrix .grid { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 10px; align-items: center; }
@@ -232,14 +232,14 @@
   .matrix .grid .rowl { font: italic 500 26px/1 var(--f-display); color: var(--bone); }
   .matrix .cell { height: 54px; border-radius: 12px; border: 1px dashed rgba(242,236,226,.2); display: grid; place-items: center; }
   .matrix .cell svg { width: 26px; height: 26px; opacity: 0; transform: scale(.6); transition: opacity .4s ease, transform .5s var(--ease); }
-  .matrix.lit .cell { border-style: solid; border-color: rgba(233,163,140,.4); background: rgba(233,163,140,.08); transition: background .5s ease, border-color .5s ease; transition-delay: var(--d); }
+  .matrix.lit .cell { border-style: solid; border-color: rgba(232,196,106,.4); background: rgba(232,196,106,.08); transition: background .5s ease, border-color .5s ease; transition-delay: var(--d); }
   .matrix.lit .cell svg { opacity: 1; transform: none; transition-delay: var(--d); }
   .slide > .sticker { position: absolute; right: 110px; bottom: 90px; transform: rotate(-6deg); font-size: 38px; }
 
   /* ---------- 11 progress ---------- */
   .progress h2 { font-size: 72px; margin: 22px 0 40px; }
   .acc { display: flex; gap: 20px; height: 540px; }
-  .acc .pn { flex: 1; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; cursor: pointer; background: #2a221d; color: var(--bone);
+  .acc .pn { flex: 1; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; cursor: pointer; background: #1c2540; color: var(--bone);
              transition: flex 0.9s var(--ease); }
   .acc .pn.open { flex: 3.6; cursor: default; }
   .acc .pn > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .8s ease; filter: saturate(.7) brightness(.75); }
@@ -247,13 +247,13 @@
   .acc .ink-pn { background: var(--ink); }
   .acc .rail { position: absolute; left: 0; bottom: 0; top: 0; width: 100%; padding: 30px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px;
                writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; transition: opacity .4s ease; background: linear-gradient(to left, rgba(20,14,10,.0), rgba(20,14,10,.35)); }
-  .acc .rail span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e9a38c; }
+  .acc .rail span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e8c46a; }
   .acc .rail b { font: 500 32px/1 var(--f-display); color: var(--bone); }
   .acc .pn.open .rail { opacity: 0; pointer-events: none; }
   .acc .content { position: absolute; inset: auto 0 0 0; padding: 36px; opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
   .acc .pn.open .content { opacity: 1; transform: none; transition: opacity .6s ease .45s, transform .8s var(--ease) .45s; }
   .acc .content.over { left: 22px; right: 22px; bottom: 22px; padding: 24px 28px; background: rgba(242,236,226,.93); backdrop-filter: blur(8px); border-radius: 22px; color: var(--ink); max-width: 640px; }
-  .acc .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e08a72; }
+  .acc .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e2b860; }
   .acc .over .k { color: var(--thread); }
   .acc .who { display: flex; align-items: center; gap: 8px; margin-top: 14px; font: 600 17px/1 var(--f-body); }
   .acc .who i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: italic 500 20px/1 var(--f-display); background: var(--oxblood); color: var(--bone); }
@@ -262,7 +262,7 @@
   .acc .ink-pn .who i { box-shadow: 0 0 0 2px var(--ink); }
   .acc .meta { font: 500 30px/1.2 var(--f-display); margin: 22px 0 30px; }
   .acc .count { font: 500 150px/0.85 var(--f-display); letter-spacing: -0.04em; }
-  .acc .count small { font-size: .5em; color: #e9a38c; }
+  .acc .count small { font-size: .5em; color: #e8c46a; }
   .acc .views { margin-top: 18px; font: 500 14px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(242,236,226,.6); display: flex; align-items: center; gap: 10px; }
   .acc .views i { width: 8px; height: 8px; border-radius: 50%; background: #7fd18b; box-shadow: 0 0 0 0 rgba(127,209,139,.6); animation: pulse 1.8s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(127,209,139,0); } 100% { box-shadow: 0 0 0 0 rgba(127,209,139,0); } }
@@ -272,22 +272,22 @@
   .plan h2 { font-size: 84px; margin: 18px 0 44px; }
   .nx { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding-top: 38px; }
   .nx::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 2px; opacity: .45;
-                background: repeating-linear-gradient(90deg, #e9a38c 0 14px, transparent 14px 26px); }
+                background: repeating-linear-gradient(90deg, #e8c46a 0 14px, transparent 14px 26px); }
   .nx-card { position: relative; }
   .nx-card::before { content: ""; position: absolute; top: -33px; left: 30px; width: 14px; height: 14px; border-radius: 50%;
-                     background: #e9a38c; box-shadow: 0 0 0 7px var(--ink); }
+                     background: #e8c46a; box-shadow: 0 0 0 7px var(--ink); }
   .nx-card .ph { position: relative; height: 390px; border-radius: 26px; overflow: hidden; }
   .nx-card .ph img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform 1.4s var(--ease); }
   .nx-card.shown .ph img { transform: scale(1.04); }
   .nx-card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(27,22,19,.85)); }
   .nx-card .no { position: absolute; left: 26px; bottom: 10px; z-index: 1; font: italic 500 140px/0.8 var(--f-display); color: var(--bone); letter-spacing: -0.04em; }
   .nx-card h4 { font: 500 40px/1.05 var(--f-display); margin: 24px 0 10px; }
-  .nx-card small { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e9a38c; }
+  .nx-card small { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e8c46a; }
 
   /* ---------- 13 finale ---------- */
   .finale { color: var(--bone); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   .finale .wordmark { font: italic 500 330px/0.8 var(--f-display); letter-spacing: -0.04em; }
-  .finale .wordmark span { color: #e9a38c; }
+  .finale .wordmark span { color: #e8c46a; }
   .finale .tag { font: 500 48px/1.1 var(--f-display); margin-top: 36px; }
   .finale .thanks { margin-top: 46px; font: 500 15px/1 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: rgba(242,236,226,.7); }
   .finale .credit { position: absolute; bottom: 40px; left: 0; right: 0; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,226,.4); }
@@ -305,13 +305,105 @@
            background: rgba(26,21,18,.94); color: var(--bone); border-radius: 20px; padding: 24px 28px; font-size: 16px; line-height: 1.6;
            opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); backdrop-filter: blur(10px); }
   #notes.open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-  #notes h5 { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #e9a38c; margin-bottom: 12px; }
+  #notes h5 { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #e8c46a; margin-bottom: 12px; }
   #notes .src { margin-top: 12px; font-size: 13.5px; color: rgba(242,236,226,.55); }
   aside.notes { display: none; }
+
+  /* ================= Монгол хээ угалз ================= */
+  /* алхан хээ: slide бүрийн доод хүрээ */
+  .slide::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 2; pointer-events: none; opacity: .85;
+    background: var(--thread) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M0 17H6V5H17V13H11V9M17 13V17H22' fill='none' stroke='%23e8c46a' stroke-width='2'/></svg>") repeat-x 0 50% / 22px 22px; }
+  .slide.ink::before { background-color: #0c1226; }
+  .hee-top { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--oxblood) 0 40px, var(--gold) 40px 44px, var(--thread) 44px 84px, var(--gold) 84px 88px); opacity: .9; }
+
+  /* өлзий хээ, хамар угалз */
+  .ulzii { width: 120px; height: 120px; color: var(--gold); }
+  .ulzii.sm { width: 54px; height: 54px; }
+  .ugalz { position: absolute; width: 200px; height: 200px; color: var(--gold); opacity: .55; pointer-events: none; }
+  .ugalz.tr { right: 40px; top: 70px; }
+  .ugalz.bl { left: 40px; bottom: 50px; transform: scale(-1, -1); }
+  .ink .ugalz { opacity: .35; }
+
+  /* зураг оруулах slot: зураг байвал тэр гарна, байхгүй бол хээтэй хоосон хүрээ */
+  .slot { position: relative; border-radius: 22px; overflow: hidden;
+    background: #e9e0cd url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><path d='M0 34H12V10H34V26H22V18M34 26V34H44' fill='none' stroke='%23c49a3a' stroke-opacity='.16' stroke-width='2'/></svg>") repeat; }
+  .ink .slot { background-color: #1c2540; }
+  .slot > img, .slot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .slot .ph { position: absolute; inset: 14px; border: 1.5px dashed rgba(196,154,58,.7); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 12px;
+    font: 500 13px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .slot .ph small { font-size: 10.5px; letter-spacing: .04em; text-transform: none; opacity: .75; }
+  .slot .cap { z-index: 2; }
+  .todo { color: var(--gold); border-bottom: 1.5px dashed currentColor; }
+  .ink .todo { color: #e8c46a; }
+
+  /* ---------- Дээл · соёл ---------- */
+  .deel { display: grid; grid-template-columns: 440px 1fr; gap: 90px; align-items: center; height: 100%; }
+  .deel .figure { position: relative; height: 730px; }
+  .deel .figure .pin { height: 100%; transform: rotate(-1.5deg); }
+  .deel .tagp { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; font: 500 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .deel .tagp i { width: 14px; height: 14px; border-radius: 50%; background: var(--thread); box-shadow: 0 0 0 4px rgba(244,239,228,.9); flex: none; }
+  .deel .tagp span { background: rgba(244,239,228,.94); padding: 7px 11px; border-radius: 999px; color: var(--ink); }
+  .deel .tagp.l { flex-direction: row-reverse; }
+  .deel h2 { font-size: 80px; margin: 22px 0 26px; }
+  .deel .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; max-width: 760px; }
+  .deel .part { border-top: 2px solid var(--thread); padding-top: 12px; }
+  .deel .part b { display: block; font: 500 30px/1 var(--f-display); }
+  .deel .part small { font-size: 15px; color: var(--ink-2); }
+
+  /* ---------- Өвөр Монгол ---------- */
+  .trip { display: grid; grid-template-columns: 1fr 620px; gap: 70px; height: 100%; align-items: center; }
+  .trip h2 { font-size: 74px; margin: 22px 0 24px; }
+  .trip .people { display: flex; flex-direction: column; gap: 14px; margin-top: 34px; }
+  .trip .person { margin-top: 0; }
+  .trip .photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: 720px; }
+  .trip .photos .slot:first-child { grid-row: span 2; }
+
+  /* ---------- Дөрвөн Арвайт ---------- */
+  .arvait { display: grid; grid-template-columns: 560px 1fr 300px; gap: 50px; height: 100%; align-items: center; }
+  .arvait .ig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .arvait .ig .slot { aspect-ratio: 4 / 5; border-radius: 16px; }
+  .arvait .handle { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 500 15px/1 var(--f-mono); letter-spacing: .06em; color: rgba(244,239,228,.75); }
+  .arvait .handle .ring { width: 44px; height: 44px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--gold), var(--thread), #2a4d9a, var(--gold)); }
+  .arvait .handle .ring b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--ink); font: italic 500 20px/1 var(--f-display); color: #e8c46a; }
+  .arvait h2 { font-size: 66px; margin: 20px 0 30px; }
+  .facts { display: flex; flex-direction: column; gap: 18px; }
+  .fact { display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start; }
+  .fact .ulzii.sm { width: 46px; height: 46px; }
+  .fact b { display: block; font: 500 28px/1.1 var(--f-display); color: var(--bone); margin-bottom: 4px; }
+  .fact p { font-size: 17px; line-height: 1.45; color: rgba(244,239,228,.7); }
+  .reel { position: relative; height: 600px; border-radius: 34px; border: 6px solid #0c1226; box-shadow: 0 40px 70px -40px rgba(0,0,0,.8); }
+  .reel .slot { position: absolute; inset: 0; border-radius: 28px; }
+  .reel .stats { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 3; padding: 14px 16px; border-radius: 18px; background: rgba(12,18,38,.82); backdrop-filter: blur(6px); color: var(--bone); }
+  .reel .stats .k { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e8c46a; }
+  .reel .stats p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+
+  /* ---------- Багш ---------- */
+  .teacher { display: grid; grid-template-columns: 520px 1fr; gap: 90px; height: 100%; align-items: center; }
+  .teacher .slot { height: 720px; transform: rotate(-2deg); }
+  .teacher q { display: block; font: italic 500 54px/1.15 var(--f-display); quotes: "«" "»"; margin: 28px 0 36px; max-width: 20ch; }
+  .teacher .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 </style>
 </head>
 <body data-mode="hero">
 <canvas id="gl"></canvas>
+
+<!-- Монгол хээний symbol-ууд -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ulzii" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" transform="rotate(45 50 50)">
+      <rect x="28" y="28" width="44" height="44" />
+      <path d="M28 43H72M28 57H72M43 28V72M57 28V72" />
+      <path d="M28 43a7.5 7.5 0 1 0 0 14M72 43a7.5 7.5 0 1 1 0 14M43 28a7.5 7.5 0 1 1 14 0M43 72a7.5 7.5 0 1 0 14 0" />
+    </g>
+  </symbol>
+  <symbol id="ugalz" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+      <path d="M10 90C10 45 40 20 70 25C92 29 95 55 78 62C64 68 54 55 62 46C68 40 76 46 72 52" />
+      <path d="M10 90C25 80 30 65 45 62C58 60 62 72 54 76C48 79 44 73 48 70" />
+      <path d="M10 90C40 88 58 92 70 84" />
+    </g>
+  </symbol>
+</svg>
 
 <div id="stage">
 
@@ -321,13 +413,14 @@
     <div class="label rv" style="--d:.1s">Эсгүүрийн вэб · Монгол хэлээр</div>
     <h1 class="wordmark rv" style="--d:.2s">Uran<span>.</span></h1>
     <p class="tag rv" style="--d:.35s">Зургаа оруул. Эсгүүрээ ав.</p>
-    <p class="sub rv" style="--d:.45s">Монгол хэл дээрх анхны эсгүүрийн вэб.</p>
+    <p class="sub rv" style="--d:.45s">Монгол эмэгтэй дээлээ өөрөө эсгэж оёдог болог.</p>
     <div class="strip rv" style="--d:.6s">
       <div class="pin"><img src="assets/img/p2.jpg" alt="Ногоон дээлтэй бүсгүй" /></div>
       <div class="pin"><img src="assets/img/p18.jpg" alt="Цаасан эсгүүр" /></div>
       <div class="pin"><img src="assets/img/p15.jpg" alt="Орчин үеийн дээл" /></div>
       <div class="note">moodboard<br />дээл · эсгүүр · оёдол</div>
     </div>
+    <svg class="ulzii rv" style="--d:.7s;position:absolute;right:96px;top:96px;z-index:2"><use href="#ulzii" /></svg>
     <div class="hint rv" style="--d:.9s">дараах <i>→</i></div>
     <aside class="notes">
       <p>«Сайн байцгаана уу. Бид Uran-ыг танилцуулъя: зургаа оруулаад, өөрийн хэмжээгээр эсгүүрээ авдаг вэб.»</p>
@@ -337,21 +430,61 @@
 
   <!-- 02 · HOOK -->
   <section class="slide bone" data-three="none" data-title="Асуудал">
+    <div class="hee-top"></div>
     <div class="hook">
-      <div class="pin rv" style="--d:.1s"><img src="assets/img/p28.jpg" alt="Өлгөөтэй цаасан эсгүүрүүд" /><span class="cap">эсгүүр · pattern</span></div>
+      <div class="pin rv" style="--d:.1s"><img src="assets/img/p3.jpg" alt="Цэнхэр дээлтэй бүсгүй" style="object-position:50% 20%" /><span class="cap">бэлэн дээл · худалдаж авсан</span></div>
       <div>
         <div class="label rv" style="--d:.2s">Асуудал</div>
-        <p class="display statement rv" style="--d:.3s;margin-top:22px">Хувцасны чанар <em>оёдлоос</em> биш, <em>эсгүүрээс</em> эхэлдэг.</p>
+        <p class="display statement rv" style="--d:.3s;margin-top:22px;font-size:70px">Монгол эмэгтэй дээлээ <em>өөрөө эсгэж</em> чаддаггүй. Тиймээс <em>худалдаж</em> авдаг.</p>
         <div class="ruler rv" style="--d:.45s"></div>
         <div class="stat rv" style="--d:.55s">
-          <div class="num"><span data-count="70">70</span><sup>%</sup></div>
-          <p>Монголд оёдог хүмүүсийн 70% нь эсгэж чаддаггүй.</p>
+          <div class="num"><span data-count="400">400</span><sup>k ₮</sup></div>
+          <p>Захиалгат дээл дунджаар 400–600 мянган ₮ болж, 10–14 хоног хүлээнэ.</p>
         </div>
+        <p class="mono rv" style="--d:.7s;margin-top:22px;font-size:12px;letter-spacing:.08em;color:var(--muted)">ЭХ СУРВАЛЖ: МОНГОЛ ТВ · 2026.07.06</p>
       </div>
     </div>
     <aside class="notes">
-      <p>«Хувцас чанартай байхад хамгийн чухал нь оёдол биш, зөв эсгүүр. Эсгүүр буруу бол хэчнээн сайн оёдолчин ч таарахгүй хувцас оёно. Монголд оёдог хүмүүсийн 70% нь эсгэж чаддаггүй.»</p>
-      <p class="src">Эх сурвалж: 70% — [эх сурвалжаа энд бичээрэй: жишээ нь багш Болорсувдтай хийсэн ярилцлага эсвэл өөрсдийн судалгаа]. Асуувал хаанаас гарсан тоо гэдгийг хэлж чаддаг байх хэрэгтэй.</p>
+      <p>«Монгол эмэгтэй бүр дээлтэй. Гэхдээ ихэнх нь дээлээ өөрөө эсгэж чаддаггүй, тиймээс худалдаж авдаг. Захиалгаар хийлгэвэл дунджаар 400–600 мянган төгрөг болж, наадмын өмнө 10–14 хоног хүлээнэ.»</p>
+      <p class="src">Эх сурвалж: Монгол ТВ, «Зах, худалдааны төвүүдэд үндэсний дээл 250.000–800.000 төгрөгийн үнэтэй байна», 2026.07.06 (mongoltv.mn/post/176908). Анхааруулга: «ихэнх эмэгтэй худалдаж авдаг» гэдэг улсын хэмжээний тоо олдсонгүй. Instagram story-д санал асуулга хийж, өөрсдийн тоогоо гаргаарай (жишээ нь: «Дээлээ хаанаас авдаг вэ? Бэлнээр / Захиалгаар / Өөрөө оёдог»).</p>
+    </aside>
+  </section>
+
+  <!-- 02b · ДЭЭЛ АВАХ 3 ЗАМ -->
+  <section class="slide ink why" data-three="none" data-title="Дээл авах 3 зам">
+    <div class="hee-top"></div>
+    <div class="label rv" style="--d:.1s">Өнөөдөр эмэгтэйчүүд дээлээ хаанаас авдаг вэ?</div>
+    <h2 class="display rv" style="--d:.2s;margin-top:18px">Дээл авах <em>3 зам</em>, гурвуулаа хэцүү</h2>
+    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card" data-step="1">
+        <div class="img"><img src="assets/img/p75.jpg" alt="Бэлэн хувцас" /></div>
+        <div class="body">
+          <div class="k">01 · Бэлэн дээл</div>
+          <div class="big">200–400k ₮</div>
+          <div class="chips"><span class="chip">S · M · L</span><span class="chip">биед таардаггүй</span><span class="chip">бусадтай ижил</span></div>
+        </div>
+      </div>
+      <div class="card" data-step="2">
+        <div class="img"><img src="assets/img/p31.jpg" alt="Оёдлын цех" /></div>
+        <div class="body">
+          <div class="k">02 · Захиалгаар</div>
+          <div class="big">400–600k ₮</div>
+          <div class="chips"><span class="chip">10–14 хоног</span><span class="chip">торгон 800k+</span><span class="chip">наадмын ачаалал</span></div>
+        </div>
+      </div>
+      <div class="card" data-step="3" style="outline:2px solid #e8c46a;outline-offset:-2px">
+        <div class="img"><img src="assets/img/p25.jpg" alt="Эсгүүрээр оёж буй гар" /></div>
+        <div class="body">
+          <div class="k">03 · Өөрөө оёх</div>
+          <div class="big sm">Хямд, яг өөрийн биед</div>
+          <div class="chips"><span class="chip">гэхдээ эсгүүр мэдэхгүй</span><span class="chip todo">[даавууны үнэ] ₮</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="verdict" data-step="4">Өөрөө оёх нь хамгийн хямд, хамгийн таарамжтай зам. Саад нь ганцхан: <b>эсгүүр.</b></p>
+    <aside class="notes">
+      <p>(товших бүрт нэг нь гарна) «Өнөөдөр эмэгтэйчүүд дээлээ гурван замаар авдаг. Нэгд, бэлэн дээл: 200–400 мянган төгрөг, гэхдээ стандарт хэмжээтэй тул биед таардаггүй, бусадтай ижилхэн. Хоёрт, захиалгаар: дунджаар 400–600 мянга, торгон, хатгамалтай бол 800 мянгаас дээш, наадмын өмнө 10–14 хоног хүлээнэ. Гуравт, өөрөө оёх: хамгийн хямд, яг өөрийн биед таарна. Гэхдээ эсгүүр мэдэхгүйгээс гацдаг. Тэгэхээр саад нь ганцхан: эсгүүр.»</p>
+      <p class="src">Эх сурвалж: 01, 02 — Монгол ТВ, 2026.07.06 (Мишээл экспо: эмэгтэй дээл 250–400k; Бөмбөгөр: 200–400k; захиалга 400–600k, торгон/хатгамалтай 800k+, 10–14 хоногийн өмнө захиална). 03 — [Даавуу, утас, товчны үнийг дэлгүүрээс шалгаж бичээрэй].</p>
     </aside>
   </section>
 
@@ -422,6 +555,113 @@
     <aside class="notes">
       <p>«Бид таамгаар биш, хүмүүстэй нь уулзаж ярилцсан. Соёл урлагийн их сургуулийн оёдлын оюутнууд болон багш Болорсувдтай уулзсан.»</p>
       <p class="src">Багш: Болорсувд (СУИС, оёдлын чиглэл). Зүүн талын том зураг бол таны өөрсдийн авсан бодит зураг.</p>
+    </aside>
+  </section>
+
+  <!-- 04b · ДЭЭЛ · СОЁЛ -->
+  <section class="slide bone" data-three="none" data-title="Дээл · соёл">
+    <div class="hee-top"></div>
+    <svg class="ugalz tr"><use href="#ugalz" /></svg>
+    <div class="deel">
+      <div class="figure rv" style="--d:.1s">
+        <div class="pin"><img src="assets/img/deel-editorial.jpg" alt="Ногоон торгон дээлтэй бүсгүй" /></div>
+        <div class="tagp" style="left:47%;top:28%"><i></i><span>Зах</span></div>
+        <div class="tagp l" style="right:72%;top:37%"><i></i><span>Энгэр</span></div>
+        <div class="tagp" style="left:86%;top:48%"><i></i><span>Ханцуй</span></div>
+        <div class="tagp" style="left:82%;top:66%"><i></i><span>Нудрага</span></div>
+        <div class="tagp" style="left:58%;top:61%"><i></i><span>Бүс</span></div>
+        <div class="tagp" style="left:56%;top:90%"><i></i><span>Хормой</span></div>
+      </div>
+      <div>
+        <div class="label rv" style="--d:.2s">Монгол дээл · соёл</div>
+        <h2 class="display rv" style="--d:.3s">Дээл бол <em>эсгүүрийн</em> урлаг</h2>
+        <p class="lede rv" style="--d:.4s;max-width:34ch">Зах, энгэр, нудрага, хормой: хэсэг бүр өөрийн хэмжээ, утгатай. Гадаад программ үүнийг мэддэггүй.</p>
+        <div class="parts rv" style="--d:.55s">
+          <div class="part"><b>Энгэр</b><small>Ташуу задгай, товчоор хаагдана</small></div>
+          <div class="part"><b>Нудрага</b><small>Ханцуйн үзүүр, гарыг хамгаална</small></div>
+          <div class="part"><b>Хээ угалз</b><small>Өлзий, алхан хээ, хамар угалз</small></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>«Бидний гол хувцас бол монгол дээл. Дээл бол зүгээр нэг хувцас биш, эсгүүрийн урлаг. Зах, энгэр, ханцуй, нудрага, бүс, хормой: хэсэг бүр өөрийн хэмжээ, утгатай. Гадаадын программууд үүнийг мэддэггүй. Тийм учраас бид дээлийг илүү гүнзгий судлахаар явсан.»</p>
+      <p class="src">Хэсгүүдийн нэрийг (зах, энгэр, нудрага...) багштайгаа нэг шалгаарай. Хээний нэрс: өлзий хээ, алхан хээ, хамар угалз.</p>
+    </aside>
+  </section>
+
+  <!-- 04c · ӨВӨР МОНГОЛ -->
+  <section class="slide paper" data-three="none" data-title="Өвөр Монгол">
+    <div class="hee-top"></div>
+    <div class="trip">
+      <div>
+        <div class="label rv" style="--d:.1s">Талбайн судалгаа · Өвөр Монгол, <span class="todo">[хот]</span></div>
+        <h2 class="display rv" style="--d:.2s">Бид дээлний <em>эх нутагт</em> очиж, хүмүүстэй нь уулзсан</h2>
+        <p class="lede rv" style="--d:.3s;max-width:34ch">Дээл оёдог цех, брэнд, багштай биечлэн уулзаж, эсгүүрээ хэрхэн гаргадгийг нүдээр харсан.</p>
+        <div class="people">
+          <div class="person rv" style="--d:.45s"><div class="av">Б</div><div><small>Багш · <span class="todo">[сургууль / цех]</span></small><strong class="todo">[Багшийн нэр]</strong></div></div>
+          <div class="person rv" style="--d:.55s"><div class="av">Д</div><div><small>Брэнд · Дөрвөн Арвайт</small><strong class="todo">[Уулзсан хүний нэр]</strong></div></div>
+          <div class="person rv" style="--d:.65s"><div class="av">+</div><div><small>Бусад</small><strong class="todo">[Оёдолчин, оюутан...]</strong></div></div>
+        </div>
+      </div>
+      <div class="photos">
+        <div class="slot rv" style="--d:.2s"><img src="assets/img/trip/1.jpg" alt="Өвөр Монголд очсон газар" onerror="this.remove()" /><div class="ph">Газрын зураг<small>assets/img/trip/1.jpg</small></div></div>
+        <div class="slot rv" style="--d:.35s"><img src="assets/img/trip/2.jpg" alt="Уулзсан хүмүүс" onerror="this.remove()" /><div class="ph">Уулзалт<small>assets/img/trip/2.jpg</small></div></div>
+        <div class="slot rv" style="--d:.5s"><img src="assets/img/trip/3.jpg" alt="Цех, эсгүүр" onerror="this.remove()" /><div class="ph">Цех · эсгүүр<small>assets/img/trip/3.jpg</small></div></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>«Бид таамгаар биш, хүмүүстэй нь уулзахаар Өвөр Монголын [хот]-д очсон. Тэнд [багшийн нэр] багш, Дөрвөн Арвайт брэндийн [нэр], мөн [бусад]-тай уулзаж, дээлийн эсгүүрийг хэрхэн гаргадгийг нүдээр харсан.»</p>
+      <p class="src">Бөглөх: хотын нэр, огноо, уулзсан хүмүүсийн нэр, үүрэг. Зургуудаа assets/img/trip/1.jpg, 2.jpg, 3.jpg нэрээр хийвэл автоматаар гарна.</p>
+    </aside>
+  </section>
+
+  <!-- 04d · ДӨРВӨН АРВАЙТ -->
+  <section class="slide ink" data-three="none" data-title="Дөрвөн Арвайт">
+    <div class="hee-top"></div>
+    <div class="arvait">
+      <div class="ig rv" style="--d:.1s">
+        <div class="slot"><img src="assets/img/arvait/1.jpg" alt="Дөрвөн Арвайт дээл 1" onerror="this.remove()" /><div class="ph">Instagram 01<small>arvait/1.jpg</small></div></div>
+        <div class="slot"><img src="assets/img/arvait/2.jpg" alt="Дөрвөн Арвайт дээл 2" onerror="this.remove()" /><div class="ph">Instagram 02<small>arvait/2.jpg</small></div></div>
+        <div class="slot"><img src="assets/img/arvait/3.jpg" alt="Дөрвөн Арвайт дээл 3" onerror="this.remove()" /><div class="ph">Instagram 03<small>arvait/3.jpg</small></div></div>
+        <div class="slot"><img src="assets/img/arvait/4.jpg" alt="Дөрвөн Арвайт дээл 4" onerror="this.remove()" /><div class="ph">Instagram 04<small>arvait/4.jpg</small></div></div>
+      </div>
+      <div>
+        <div class="handle rv" style="--d:.15s"><div class="ring"><b>Д</b></div><span class="todo">@[instagram хаяг]</span></div>
+        <div class="label rv" style="--d:.2s">Брэнд · Дөрвөн Арвайт</div>
+        <h2 class="display rv" style="--d:.3s">Дээлийг <em>орчин цагт</em> өмсгөж буй брэнд</h2>
+        <div class="facts">
+          <div class="fact" data-step="1"><svg class="ulzii sm"><use href="#ulzii" /></svg><div><b>Хэн бэ?</b><p class="todo">[Брэнд хэзээ, хаана үүссэн, юу хийдэг]</p></div></div>
+          <div class="fact" data-step="2"><svg class="ulzii sm"><use href="#ulzii" /></svg><div><b>Дээлийн онцлог</b><p class="todo">[Даавуу, хээ, эсгүүрийн онцлог]</p></div></div>
+          <div class="fact" data-step="3"><svg class="ulzii sm"><use href="#ulzii" /></svg><div><b>Бидэнд сурсан зүйл</b><p class="todo">[Эсгүүрээ хэрхэн гаргадаг, юунд хэцүүддэг]</p></div></div>
+        </div>
+      </div>
+      <div class="reel rv" style="--d:.4s">
+        <div class="slot"><video src="assets/video/arvait-reel.mp4" muted loop autoplay playsinline onerror="this.remove()"></video><div class="ph">Reel<small>assets/video/arvait-reel.mp4</small></div></div>
+        <div class="stats"><div class="k">Reel · Instagram</div><p class="todo">[Reel юуны тухай · үзэлтийн тоо]</p></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>(товших бүрт нэг баримт гарна) «Бидний уулзсан брэндүүдийн нэг бол Дөрвөн Арвайт. Тэд [брэндийн тухай]. Тэдний дээлийн онцлог нь [онцлог]. Тэдний reel [reel-ийн агуулга]. Бид тэднээс [сурсан зүйл]-ийг мэдэж авсан.»</p>
+      <p class="src">Зураг: Instagram-аас 4 зураг аваад assets/img/arvait/1.jpg–4.jpg нэрээр хадгална. Reel: assets/video/arvait-reel.mp4. Брэндээс зураг ашиглах зөвшөөрөл аваад, эх сурвалжаа (Instagram хаяг) заавал бичээрэй.</p>
+    </aside>
+  </section>
+
+  <!-- 04e · БАГШ -->
+  <section class="slide bone" data-three="none" data-title="Багш">
+    <div class="hee-top"></div>
+    <svg class="ugalz" style="right:70px;bottom:60px"><use href="#ugalz" /></svg>
+    <div class="teacher">
+      <div class="slot rv" style="--d:.1s"><img src="assets/img/trip/teacher.jpg" alt="Багш" onerror="this.remove()" /><div class="ph">Багшийн зураг<small>assets/img/trip/teacher.jpg</small></div></div>
+      <div>
+        <div class="label rv" style="--d:.2s">Мэргэжилтний үг · Өвөр Монгол</div>
+        <q class="rv todo" style="--d:.3s">[Багшийн хэлсэн үг: дээлийн эсгүүрийн тухай]</q>
+        <div class="person rv" style="--d:.45s"><div class="av">Б</div><div><small>Багш · <span class="todo">[сургууль / цех]</span></small><strong class="todo">[Багшийн нэр]</strong></div></div>
+        <div class="chips rv" style="--d:.55s"><span class="chip">дээлийн эсгүүр</span><span class="chip todo">[туршлага] жил</span><span class="chip">хээ угалз</span></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>«[Багшийн нэр] багш бидэнд: “[хэлсэн үг]” гэж хэлсэн. Энэ нь Uran яагаад дээлээс эхлэх ёстойг харуулж байна.»</p>
+      <p class="src">Бөглөх: багшийн нэр, хаана заадаг, хэдэн жил ажилласан, яг хэлсэн үг.</p>
     </aside>
   </section>
 
@@ -618,11 +858,11 @@
   </section>
 
   <!-- 13 · FINALE -->
-  <section class="slide clear finale" data-three="finale" data-cloth="#5e1a22" data-title="Баярлалаа">
+  <section class="slide clear finale" data-three="finale" data-cloth="#1f3f86" data-title="Баярлалаа">
     <div class="wordmark rv" style="--d:.1s">Uran<span>.</span></div>
     <p class="tag rv" style="--d:.3s">Зургаа оруул. Эсгүүр чинь бэлэн.</p>
     <p class="thanks rv" style="--d:.5s">Баярлалаа</p>
-    <p class="credit">Зургууд: Pinterest · 3D: three.js</p>
+    <p class="credit">Зургууд: Pinterest · Дөрвөн Арвайт (Instagram) · 3D: three.js</p>
     <aside class="notes">
       <p>«Монголд оёж чаддаг хүн олон, эсгэж чаддаг хүн цөөн. Uran бол Монгол хэл дээрх анхны эсгүүрийн вэб: зургаа оруулаад, өөрийн хэмжээгээр эсгүүрээ авна. Баярлалаа.»</p>
       <p class="src">Вэб хаяг, холбоо барих мэдээллээ энд нэмж болно.</p>
@@ -658,7 +898,7 @@
   // size matrix (slide 08)
   const m = document.getElementById('matrix');
   const sizes = ['XS', 'S', 'M', 'L', 'XL'];
-  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#e9a38c" stroke-width="1.6"><path d="M4 6h10l6 6-6 6H4z" stroke-dasharray="3 2"/><path d="M8 12h6"/></svg>';
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c46a" stroke-width="1.6"><path d="M4 6h10l6 6-6 6H4z" stroke-dasharray="3 2"/><path d="M8 12h6"/></svg>';
   m.innerHTML = '<span></span>' + sizes.map(s => `<span class="h">${s}</span>`).join('') +
     ['A', 'B', 'C'].map((r, ri) => `<span class="rowl">${r}</span>` +
       sizes.map((_, si) => `<span class="cell" style="--d:${(ri * 5 + si) * 0.06}s">${check}</span>`).join('')).join('');
