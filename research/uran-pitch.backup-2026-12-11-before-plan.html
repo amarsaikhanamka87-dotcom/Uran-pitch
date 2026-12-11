@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Uran — Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+  /* Editorial atelier deck: bone paper, ink, oxblood thread. 1600×900 stage scaled to fit. */
+  :root {
+    --bone: #F1EBDD;
+    --paper: #E7DECD;
+    --kraft: #d6bf9c;
+    --ink: #171717;
+    --ink-2: #3f3a33;
+    --forest: #182B26;
+    --forest-2: #22382F;
+    --muted: #857867;
+    --oxblood: #963D35;
+    --thread: #963D35;
+    --gold: #B99B65;
+    --gold-2: #D2B98A;
+    --line: rgba(23, 23, 23, 0.14);
+    --f-display: "Cormorant Garamond", "Didot", Georgia, serif;
+    --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bone); color: var(--ink); }
+  body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; transition: opacity 0.9s ease; }
+  body[data-mode="none"] #gl { opacity: 0; }
+  body.no3d #gl { display: none; }
+
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+    transform-origin: center center; z-index: 1;
+  }
+
+  /* ---------- slides ---------- */
+  .slide {
+    position: absolute; inset: 0; padding: 92px 96px 80px;
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.9s var(--ease), visibility 0s 0.7s;
+    overflow: hidden; border-radius: 4px;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; visibility: visible; transform: none; transition: opacity 0.7s ease, transform 0.9s var(--ease), visibility 0s; }
+  .slide.bone { background: var(--bone); }
+  .slide.paper { background: var(--paper); }
+  .slide.ink { background: var(--forest); color: var(--bone); }
+  .slide.clear { background: transparent; }
+  body.no3d .slide.clear { background: radial-gradient(120% 90% at 70% 40%, #f7f1e7, #e4d8c6); }
+  body.no3d .slide.clear.finale { background: radial-gradient(120% 90% at 50% 40%, #2c4a41, #0f1d19); }
+
+  /* grain overlay */
+  .slide::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .32  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .slide.ink::after, .slide.clear::after { opacity: 0.18; mix-blend-mode: normal; }
+
+  /* chrome (added by JS) */
+  .chrome {
+    position: absolute; left: 96px; right: 96px; top: 40px; display: flex; justify-content: space-between;
+    font: 500 13px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); z-index: 3;
+  }
+  .ink .chrome, .finale .chrome { color: rgba(242, 236, 226, 0.55); }
+  .chrome b { color: var(--ink); font-weight: 500; }
+  .ink .chrome b, .finale .chrome b { color: var(--bone); }
+
+  /* ---------- type ---------- */
+  .label { font: 500 14px/1.2 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--thread); }
+  .ink .label { color: var(--gold-2); }
+  .display { font-family: var(--f-display); font-weight: 500; letter-spacing: -0.02em; line-height: 0.95; }
+  .display em { font-style: italic; color: var(--oxblood); }
+  .ink .display em { color: var(--gold-2); }
+  h2.display { font-size: 84px; }
+  .lede { font-size: 26px; line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
+  .ink .lede { color: rgba(242, 236, 226, 0.72); }
+  .mono { font-family: var(--f-mono); }
+
+  /* ---------- pieces ---------- */
+  .pin { position: relative; border-radius: 24px; overflow: hidden; background: var(--paper);
+         box-shadow: 0 40px 70px -40px rgba(40, 20, 10, 0.55), 0 2px 0 rgba(255,255,255,.4) inset; }
+  .pin img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pin .cap { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px;
+              background: rgba(242, 236, 226, 0.88); backdrop-filter: blur(6px);
+              font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .tape { position: absolute; width: 120px; height: 34px; background: rgba(226, 210, 180, 0.72);
+          box-shadow: 0 1px 2px rgba(0,0,0,.08); z-index: 2; mix-blend-mode: multiply; }
+  .tape::before, .tape::after { content: ""; position: absolute; top: 0; bottom: 0; width: 8px;
+          background: radial-gradient(circle at 0 50%, transparent 3px, rgba(226,210,180,.72) 3.5px) 0 0/8px 8px; }
+  .tape::before { left: -8px; transform: scaleX(-1); }
+  .tape::after { right: -8px; }
+
+  .ruler { height: 30px; position: relative; color: var(--ink);
+    background:
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) left bottom / 100% 8px no-repeat,
+      repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 50px) left bottom / 100% 16px no-repeat,
+      repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 100px) left bottom / 100% 26px no-repeat;
+    opacity: 0.35; }
+  .ink .ruler { color: var(--bone); }
+
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+          border: 1px solid var(--line); font: 500 14px/1 var(--f-mono); letter-spacing: 0.06em; }
+  .ink .chip { border-color: rgba(242,236,226,.22); color: rgba(242,236,226,.85); }
+  .sticker { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--oxblood); color: var(--bone);
+             font: italic 500 34px/1 var(--f-display); transform: rotate(-4deg); box-shadow: 0 18px 30px -16px rgba(150,61,53,.6); }
+  .arrow { font: 300 64px/1 var(--f-display); color: var(--muted); }
+
+  /* ---------- reveal ---------- */
+  .rv { opacity: 0; transform: translateY(28px); }
+  .slide.active .rv { animation: rise 1s var(--ease) both; animation-delay: var(--d, 0s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  [data-step] { opacity: 0; transform: translateY(26px) scale(0.985); filter: blur(4px);
+                transition: opacity 0.6s ease, transform 0.8s var(--ease), filter 0.6s ease; }
+  [data-step].shown { opacity: 1; transform: none; filter: none; }
+
+  /* ---------- 01 cover ---------- */
+  .cover .wordmark { font: italic 500 300px/0.8 var(--f-display); letter-spacing: -0.04em; margin: 70px 0 0 -12px; }
+  .cover .wordmark span { color: var(--oxblood); }
+  .cover .tag { font: 500 40px/1.15 var(--f-display); margin-top: 34px; max-width: 13ch; }
+  .cover .sub { margin-top: 22px; font-size: 19px; color: var(--ink-2); }
+  .cover .strip { position: absolute; left: 96px; bottom: 80px; display: flex; gap: 16px; align-items: flex-end; }
+  .cover .strip .pin { width: 120px; height: 160px; border-radius: 18px; }
+  .cover .strip .pin:nth-child(2) { height: 196px; }
+  .cover .strip .note { font: 500 12px/1.6 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-left: 10px; max-width: 18ch; }
+  #zone-hero { position: absolute; left: 44%; right: 0; top: 0; bottom: 0; }
+  .hint { position: absolute; right: 96px; bottom: 80px; font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hint i { display: inline-block; animation: nudge 1.6s ease-in-out infinite; font-style: normal; }
+  @keyframes nudge { 50% { transform: translateX(6px); } }
+
+  /* ---------- 02 hook ---------- */
+  .hook { display: grid; grid-template-columns: 520px 1fr; gap: 90px; align-items: center; }
+  .hook .pin { height: 700px; transform: rotate(-2deg); }
+  .hook .statement { font-size: 76px; }
+  .hook .stat { display: flex; align-items: flex-end; gap: 36px; margin-top: 48px; }
+  .hook .num { font: 500 250px/0.78 var(--f-display); color: var(--oxblood); letter-spacing: -0.05em; }
+  .hook .num span { display: inline-block; min-width: 2ch; font-variant-numeric: tabular-nums; }
+  .hook .num sup { font-size: 0.4em; vertical-align: top; position: relative; top: 0.18em; margin-left: 4px; }
+  .hook .stat p { font-size: 26px; line-height: 1.4; max-width: 16ch; padding-bottom: 14px; color: var(--ink-2); }
+  .hook .ruler { margin-top: 44px; }
+
+  /* ---------- 03 why ---------- */
+  .why h2 { margin-bottom: 44px; }
+  .why .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .why .card { background: var(--forest-2); border: 1px solid rgba(242,236,226,.08); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
+  .why .card .img { height: 220px; position: relative; }
+  .why .card .img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.02); }
+  .why .card .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--forest-2)); }
+  .why .card .body { padding: 6px 26px 26px; }
+  .why .card .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+  .why .card .big { font: 500 58px/1 var(--f-display); margin: 14px 0 12px; }
+  .why .card .big.sm { font-size: 38px; line-height: 1.05; }
+  .why .card .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .why .verdict { margin-top: 34px; font: italic 500 34px/1.2 var(--f-display); color: rgba(242,236,226,.9); }
+  .why .verdict b { font-style: normal; color: var(--gold-2); font-weight: 600; }
+
+  /* ---------- 04 research ---------- */
+  .research { display: grid; grid-template-columns: 640px 1fr; gap: 90px; align-items: center; }
+  .research .collage { position: relative; height: 720px; }
+  .research .collage .a { position: absolute; left: 30px; top: 0; width: 380px; height: 640px; transform: rotate(-3deg); }
+  .research .collage .b { position: absolute; right: 0; bottom: 10px; width: 270px; height: 360px; transform: rotate(4deg); }
+  .research .collage .tape.t1 { left: 160px; top: -14px; transform: rotate(-6deg); }
+  .research .collage .tape.t2 { right: 70px; bottom: 350px; transform: rotate(8deg); }
+  .research h2 { font-size: 72px; margin: 22px 0 30px; }
+  .person { display: flex; align-items: center; gap: 20px; margin-top: 40px; padding: 18px 26px 18px 18px; background: var(--bone); border-radius: 999px; width: max-content; box-shadow: 0 20px 40px -30px rgba(40,20,10,.5); }
+  .person .av { width: 64px; height: 64px; border-radius: 50%; background: var(--oxblood); color: var(--bone); display: grid; place-items: center; font: italic 500 34px/1 var(--f-display); }
+  .person small { display: block; font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .person strong { font: 500 30px/1 var(--f-display); }
+
+  /* ---------- 05 quotes ---------- */
+  .quotes h2 { margin-bottom: 40px; }
+  .quotes .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: start; }
+  .qcard { background: #fffaf2; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 70px -45px rgba(40,20,10,.55); }
+  .qcard .img { height: 230px; }
+  .qcard .img img { width: 100%; height: 100%; object-fit: cover; }
+  .qcard .body { padding: 26px 30px 30px; }
+  .qcard .who { display: flex; align-items: center; gap: 12px; font: 500 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .qcard .who b { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bone); display: grid; place-items: center; font-weight: 500; letter-spacing: 0; }
+  .qcard q { font: italic 500 29px/1.22 var(--f-display); quotes: "«" "»"; }
+  .quotes .board .qcard:nth-child(2) { margin-top: 60px; }
+  .quotes .board .qcard:nth-child(3) { margin-top: 20px; }
+
+  /* ---------- 06 solution ---------- */
+  .solution .head { display: flex; align-items: baseline; gap: 28px; }
+  .solution .head .display { font: italic 500 130px/0.9 var(--f-display); }
+  .solution .head p { font: 500 36px/1 var(--f-display); color: var(--ink-2); }
+  .solution .flow { display: grid; grid-template-columns: 1fr 80px 1fr 80px 1fr; grid-template-rows: 100%; align-items: center; margin-top: 40px; height: 560px; }
+  .solution .arrow { text-align: center; }
+  .solution .col { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+  .solution .col .pin, .solution .col .measure { min-height: 0; }
+  .solution .col .lbl { font: 500 15px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+  .solution .col .lbl b { color: var(--thread); font-weight: 500; }
+  .solution .col .pin { flex: 1; }
+  .measure { flex: 1; background: var(--ink); color: var(--bone); border-radius: 24px; padding: 34px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .measure .row { display: grid; grid-template-columns: 110px 1fr 90px; align-items: center; gap: 16px; font: 500 17px/1 var(--f-mono); }
+  .measure .row span:first-child { color: rgba(242,236,226,.6); }
+  .measure .row span:last-child { text-align: right; font-size: 20px; }
+  .measure .bar { height: 6px; border-radius: 3px; background: rgba(242,236,226,.12); overflow: hidden; }
+  .measure .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius: 3px; transition: width 1.2s var(--ease); }
+  .shown .measure .bar i { width: var(--w); }
+  .measure .u { font: 500 12px/1.5 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(242,236,226,.45); }
+  #zone-assemble { flex: 1; border: 1.5px dashed rgba(26,21,18,.35); border-radius: 24px; position: relative; }
+  #zone-assemble::before { content: "cut · ×1 · ×2"; position: absolute; right: 18px; top: 16px; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- 07/09 persona ---------- */
+  .persona { display: grid; grid-template-columns: 520px 1fr; gap: 70px; align-items: center; height: 100%; }
+  .persona h2 { font-size: 70px; margin: 22px 0 26px; }
+  .persona .pair { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: center; height: 640px; }
+  .persona .pair .pin { height: 100%; }
+  .persona .pair .pin.tilt-l { transform: rotate(-2deg); }
+  .persona .pair .pin.tilt-r { transform: rotate(2deg); }
+  .persona .pair .arrow { text-align: center; }
+  .persona .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+  .persona .sticker { margin-top: 40px; }
+  .mini-measure { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: rgba(26,21,18,.88); color: var(--bone); border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: auto auto; gap: 6px 18px; font: 500 13px/1 var(--f-mono); backdrop-filter: blur(6px); white-space: nowrap; }
+  .mini-measure span:nth-child(odd) { color: rgba(242,236,226,.55); }
+
+  /* ---------- 08 startup ---------- */
+  .startup { display: grid; grid-template-columns: 1fr 640px; gap: 70px; height: 100%; align-items: center; }
+  .startup h2 { font-size: 78px; margin: 22px 0 0; }
+  .startup .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  .startup .designs .pin { height: 290px; border-radius: 20px; }
+  .matrix { background: var(--forest-2); border-radius: 28px; padding: 36px; border: 1px solid rgba(242,236,226,.08); }
+  .matrix .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+  .matrix .top span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,226,.55); }
+  .matrix .grid { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 10px; align-items: center; }
+  .matrix .grid .h { font: 500 13px/1 var(--f-mono); color: rgba(242,236,226,.5); text-align: center; }
+  .matrix .grid .rowl { font: italic 500 26px/1 var(--f-display); color: var(--bone); }
+  .matrix .cell { height: 54px; border-radius: 12px; border: 1px dashed rgba(242,236,226,.2); display: grid; place-items: center; }
+  .matrix .cell svg { width: 26px; height: 26px; opacity: 0; transform: scale(.6); transition: opacity .4s ease, transform .5s var(--ease); }
+  .matrix.lit .cell { border-style: solid; border-color: rgba(232,196,106,.4); background: rgba(232,196,106,.08); transition: background .5s ease, border-color .5s ease; transition-delay: var(--d); }
+  .matrix.lit .cell svg { opacity: 1; transform: none; transition-delay: var(--d); }
+  .slide > .sticker { position: absolute; right: 110px; bottom: 90px; transform: rotate(-6deg); font-size: 38px; }
+
+  /* ---------- 11 progress ---------- */
+  .progress h2 { font-size: 72px; margin: 22px 0 40px; }
+  .acc { display: flex; gap: 20px; height: 540px; }
+  .acc .pn { flex: 1; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; cursor: pointer; background: var(--forest-2); color: var(--bone);
+             transition: flex 0.9s var(--ease); }
+  .acc .pn.open { flex: 3.6; cursor: default; }
+  .acc .pn > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .8s ease; filter: saturate(.7) brightness(.75); }
+  .acc .pn.open > img { filter: none; transform: scale(1.02); }
+  .acc .ink-pn { background: var(--ink); }
+  .acc .rail { position: absolute; left: 0; bottom: 0; top: 0; width: 100%; padding: 30px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px;
+               writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; transition: opacity .4s ease; background: linear-gradient(to left, rgba(20,14,10,.0), rgba(20,14,10,.35)); }
+  .acc .rail span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+  .acc .rail b { font: 500 32px/1 var(--f-display); color: var(--bone); }
+  .acc .pn.open .rail { opacity: 0; pointer-events: none; }
+  .acc .content { position: absolute; inset: auto 0 0 0; padding: 36px; opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
+  .acc .pn.open .content { opacity: 1; transform: none; transition: opacity .6s ease .45s, transform .8s var(--ease) .45s; }
+  .acc .content.over { left: 22px; right: 22px; bottom: 22px; padding: 24px 28px; background: rgba(242,236,226,.93); backdrop-filter: blur(8px); border-radius: 22px; color: var(--ink); max-width: 640px; }
+  .acc .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+  .acc .over .k { color: var(--thread); }
+  .acc .who { display: flex; align-items: center; gap: 8px; margin-top: 14px; font: 600 17px/1 var(--f-body); }
+  .acc .who i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: italic 500 20px/1 var(--f-display); background: var(--oxblood); color: var(--bone); }
+  .acc .who i + i { margin-left: -16px; box-shadow: 0 0 0 2px rgba(242,236,226,.93); }
+  .acc .who i:last-of-type { margin-right: 6px; }
+  .acc .ink-pn .who i { box-shadow: 0 0 0 2px var(--ink); }
+  .acc .meta { font: 500 30px/1.2 var(--f-display); margin: 22px 0 30px; }
+  .acc .count { font: 500 150px/0.85 var(--f-display); letter-spacing: -0.04em; }
+  .acc .count small { font-size: .5em; color: var(--gold-2); }
+  .acc .views { margin-top: 18px; font: 500 14px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(242,236,226,.6); display: flex; align-items: center; gap: 10px; }
+  .acc .views i { width: 8px; height: 8px; border-radius: 50%; background: #7fd18b; box-shadow: 0 0 0 0 rgba(127,209,139,.6); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(127,209,139,0); } 100% { box-shadow: 0 0 0 0 rgba(127,209,139,0); } }
+  .acc h4 { font: 500 32px/1 var(--f-display); margin: 14px 0 8px; }
+  .acc .over p { font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+
+  .plan h2 { font-size: 84px; margin: 18px 0 44px; }
+  .nx { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding-top: 38px; }
+  .nx::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 2px; opacity: .45;
+                background: repeating-linear-gradient(90deg, var(--gold-2) 0 14px, transparent 14px 26px); }
+  .nx-card { position: relative; }
+  .nx-card::before { content: ""; position: absolute; top: -33px; left: 30px; width: 14px; height: 14px; border-radius: 50%;
+                     background: var(--gold-2); box-shadow: 0 0 0 7px var(--ink); }
+  .nx-card .ph { position: relative; height: 390px; border-radius: 26px; overflow: hidden; }
+  .nx-card .ph img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform 1.4s var(--ease); }
+  .nx-card.shown .ph img { transform: scale(1.04); }
+  .nx-card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(27,22,19,.85)); }
+  .nx-card .no { position: absolute; left: 26px; bottom: 10px; z-index: 1; font: italic 500 140px/0.8 var(--f-display); color: var(--bone); letter-spacing: -0.04em; }
+  .nx-card h4 { font: 500 40px/1.05 var(--f-display); margin: 24px 0 10px; }
+  .nx-card small { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+
+  /* ---------- 13 finale ---------- */
+  .finale { color: var(--bone); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .finale .wordmark { font: italic 500 330px/0.8 var(--f-display); letter-spacing: -0.04em; }
+  .finale .wordmark span { color: var(--gold-2); }
+  .finale .tag { font: 500 48px/1.1 var(--f-display); margin-top: 36px; }
+  .finale .thanks { margin-top: 46px; font: 500 15px/1 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: rgba(242,236,226,.7); }
+  .finale .credit { position: absolute; bottom: 40px; left: 0; right: 0; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,226,.4); }
+
+  /* ---------- nav / notes ---------- */
+  .nav { position: fixed; right: 22px; bottom: 20px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+         background: rgba(26,21,18,.78); backdrop-filter: blur(10px); color: var(--bone); font: 500 12px/1 var(--f-mono); letter-spacing: .08em;
+         opacity: 0; transition: opacity .3s; }
+  body:hover .nav { opacity: 1; }
+  .nav button { all: unset; cursor: pointer; padding: 9px 13px; border-radius: 999px; }
+  .nav button:hover { background: rgba(242,236,226,.12); }
+  .nav .count { padding: 0 8px; min-width: 64px; text-align: center; }
+  .progressbar { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--thread); z-index: 10; transition: width .6s var(--ease); }
+  #notes { position: fixed; left: 50%; bottom: 72px; transform: translate(-50%, 20px); width: min(900px, 92vw); max-height: 42vh; overflow: auto; z-index: 11;
+           background: rgba(26,21,18,.94); color: var(--bone); border-radius: 20px; padding: 24px 28px; font-size: 16px; line-height: 1.6;
+           opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); backdrop-filter: blur(10px); }
+  #notes.open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  #notes h5 { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 12px; }
+  #notes .src { margin-top: 12px; font-size: 13.5px; color: rgba(242,236,226,.55); }
+  aside.notes { display: none; }
+
+  /* ================= Монгол хээ угалз ================= */
+  /* алхан хээ: slide бүрийн доод хүрээ */
+  .slide::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 2; pointer-events: none; opacity: .85;
+    background: var(--thread) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M0 17H6V5H17V13H11V9M17 13V17H22' fill='none' stroke='%23e8c46a' stroke-width='2'/></svg>") repeat-x 0 50% / 22px 22px; }
+  .slide.ink::before { background-color: #10201b; }
+  .hee-top { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--oxblood) 0 40px, var(--gold) 40px 44px, var(--thread) 44px 84px, var(--gold) 84px 88px); opacity: .9; }
+
+  /* өлзий хээ, хамар угалз */
+  .ulzii { width: 120px; height: 120px; color: var(--gold); }
+  .ulzii.sm { width: 54px; height: 54px; }
+  .ugalz { position: absolute; width: 200px; height: 200px; color: var(--gold); opacity: .55; pointer-events: none; }
+  .ugalz.tr { right: 40px; top: 70px; }
+  .ugalz.bl { left: 40px; bottom: 50px; transform: scale(-1, -1); }
+  .ink .ugalz { opacity: .35; }
+
+  /* зураг оруулах slot: зураг байвал тэр гарна, байхгүй бол хээтэй хоосон хүрээ */
+  .slot { position: relative; border-radius: 22px; overflow: hidden;
+    background: #e9e0cd url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><path d='M0 34H12V10H34V26H22V18M34 26V34H44' fill='none' stroke='%23c49a3a' stroke-opacity='.16' stroke-width='2'/></svg>") repeat; }
+  .ink .slot { background-color: var(--forest-2); }
+  .slot > img, .slot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .slot .ph { position: absolute; inset: 14px; border: 1.5px dashed rgba(196,154,58,.7); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 12px;
+    font: 500 13px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .slot .ph small { font-size: 10.5px; letter-spacing: .04em; text-transform: none; opacity: .75; }
+  .slot .cap { z-index: 2; }
+  .todo { color: var(--gold); border-bottom: 1.5px dashed currentColor; }
+  .ink .todo { color: var(--gold-2); }
+
+  /* ---------- Дээл · соёл ---------- */
+  .deel { display: grid; grid-template-columns: 440px 1fr; gap: 90px; align-items: center; height: 100%; }
+  .deel .figure { position: relative; height: 730px; }
+  .deel .figure .pin { height: 100%; transform: rotate(-1.5deg); }
+  .deel .tagp { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; font: 500 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .deel .tagp i { width: 14px; height: 14px; border-radius: 50%; background: var(--thread); box-shadow: 0 0 0 4px rgba(244,239,228,.9); flex: none; }
+  .deel .tagp span { background: rgba(244,239,228,.94); padding: 7px 11px; border-radius: 999px; color: var(--ink); }
+  .deel .tagp.l { flex-direction: row-reverse; }
+  .deel h2 { font-size: 80px; margin: 22px 0 26px; }
+  .deel .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; max-width: 760px; }
+  .deel .part { border-top: 2px solid var(--thread); padding-top: 12px; }
+  .deel .part b { display: block; font: 500 30px/1 var(--f-display); }
+  .deel .part small { font-size: 15px; color: var(--ink-2); }
+
+  /* ---------- Өвөр Монгол ---------- */
+  .trip { display: grid; grid-template-columns: 1fr 620px; gap: 70px; height: 100%; align-items: center; }
+  .trip h2 { font-size: 74px; margin: 22px 0 24px; }
+  .trip .people { display: flex; flex-direction: column; gap: 14px; margin-top: 34px; }
+  .trip .person { margin-top: 0; }
+  .trip .photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: 720px; }
+  .trip .photos .slot:first-child { grid-row: span 2; }
+
+  /* ---------- Дөрвөн Арвайт ---------- */
+  .arvait { display: grid; grid-template-columns: 560px 1fr 300px; gap: 50px; height: 100%; align-items: center; }
+  .arvait .ig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .arvait .ig .slot { aspect-ratio: 4 / 5; border-radius: 16px; }
+  .arvait .handle { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 500 15px/1 var(--f-mono); letter-spacing: .06em; color: rgba(244,239,228,.75); }
+  .arvait .handle .ring { width: 44px; height: 44px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--gold), var(--thread), #2c4a41, var(--gold)); }
+  .arvait .handle .ring b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--ink); font: italic 500 20px/1 var(--f-display); color: var(--gold-2); }
+  .arvait h2 { font-size: 66px; margin: 20px 0 30px; }
+  .facts { display: flex; flex-direction: column; gap: 18px; }
+  .fact { display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start; }
+  .fact .ulzii.sm { width: 46px; height: 46px; }
+  .fact b { display: block; font: 500 28px/1.1 var(--f-display); color: var(--bone); margin-bottom: 4px; }
+  .fact p { font-size: 17px; line-height: 1.45; color: rgba(244,239,228,.7); }
+  .reel { position: relative; height: 600px; border-radius: 34px; border: 6px solid #10201b; box-shadow: 0 40px 70px -40px rgba(0,0,0,.8); }
+  .reel .slot { position: absolute; inset: 0; border-radius: 28px; }
+  .reel .stats { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 3; padding: 14px 16px; border-radius: 18px; background: rgba(12,18,38,.82); backdrop-filter: blur(6px); color: var(--bone); }
+  .reel .stats .k { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+  .reel .stats p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+
+  /* ---------- Багш ---------- */
+  .teacher { display: grid; grid-template-columns: 520px 1fr; gap: 90px; height: 100%; align-items: center; }
+  .teacher .slot { height: 720px; transform: rotate(-2deg); }
+  .teacher q { display: block; font: italic 500 54px/1.15 var(--f-display); quotes: "«" "»"; margin: 28px 0 36px; max-width: 20ch; }
+  .teacher .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+  /* ---------- шинэ өнцөг: боловсрол ---------- */
+  .opp .opp-grid { display:grid; grid-template-columns: 1fr 380px; gap: 70px; margin-top: 70px; align-items: end; }
+  .opp .num { font: 500 220px/1 var(--f-display); color: var(--oxblood); letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+  .opp .cap { font-size: 30px; line-height: 1.35; color: var(--ink-2); max-width: 30ch; margin-top: 18px; }
+  .opp .cap em { font-style: normal; color: var(--thread); font-weight: 600; }
+  .opp .split { display: flex; gap: 6px; margin-top: 34px; height: 74px; max-width: 900px; }
+  .opp .seg { border-radius: 10px; padding: 12px 18px; color: #f4efe4; display: flex; flex-direction: column; justify-content: center; }
+  .opp .seg.a { background: var(--forest); } .opp .seg.b { background: var(--thread); }
+  .opp .seg b { font: 600 24px/1 var(--f-body); } .opp .seg small { font: 500 12px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin-top: 4px; }
+  .opp .mini { border-top: 2px solid var(--ink); padding: 16px 0 26px; }
+  .opp .mini b { display: block; font: 500 80px/1.05 var(--f-display); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; margin-bottom: 6px; }
+  .opp .mini small { font: 500 13px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .opp .warn { font-size: 18px; line-height: 1.45; color: var(--ink-2); border-left: 3px solid var(--gold); padding-left: 14px; }
+  .src-line { position: absolute; left: 96px; bottom: 50px; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+  .ink .src-line { color: rgba(242,236,226,.55); }
+  .ladder .steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; height: 400px; align-items: end; margin-top: 40px; }
+  .ladder .st { height: var(--h); background: var(--forest-2); border: 1px solid rgba(242,236,226,.1); border-radius: 18px 18px 6px 6px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ladder .st i { font: italic 500 44px/1 var(--f-display); color: rgba(242,236,226,.55); }
+  .ladder .st span { font-size: 16px; line-height: 1.35; color: rgba(242,236,226,.75); }
+  .ladder .st.hi { background: var(--gold-2); border-color: var(--gold-2); }
+  .ladder .st.hi i { color: #171717; } .ladder .st.hi span { color: #171717; } .ladder .st.hi b { font-weight: 700; }
+  .ladder .verdict { margin-top: 34px; font: italic 500 34px/1.2 var(--f-display); color: rgba(242,236,226,.9); }
+  .ladder .verdict b { font-style: normal; color: var(--gold-2); font-weight: 600; }
+  .scatter h2 { font-size: 60px; max-width: 24ch; }
+  .scatter .scatter-grid { display: grid; grid-template-columns: 1fr 340px; gap: 44px; margin-top: 34px; align-items: start; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .cmp th { font: 500 11.5px/1.25 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 0 6px 12px; vertical-align: bottom; }
+  .cmp td { text-align: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 20px; }
+  .cmp td:first-child { text-align: left; font-size: 17px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .cmp td.y { color: var(--oxblood); } .cmp td.p { color: var(--gold); } .cmp td.n { color: rgba(26,21,18,.3); }
+  .cmp tr.uran td { background: var(--oxblood); color: var(--gold-2); border-top: none; }
+  .cmp tr.uran td:first-child { color: #f4efe4; font: italic 600 24px/1 var(--f-display); border-radius: 10px 0 0 10px; padding-left: 14px; }
+  .cmp tr.uran td:last-child { border-radius: 0 10px 10px 0; }
+  .scatter blockquote { border-left: 4px solid var(--thread); padding: 6px 0 6px 22px; }
+  .scatter blockquote p { font: italic 500 34px/1.2 var(--f-display); color: var(--ink); }
+  .scatter blockquote em { color: var(--oxblood); }
+  .scatter blockquote cite { display: block; margin-top: 16px; font: 500 12px/1.5 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+  .studio .card .img { height: 190px; }
+  .studio .card .desc { font-size: 16px; line-height: 1.45; color: rgba(242,236,226,.72); margin-top: 4px; }
+  /* ---------- хээ угалз: хулганыг дагана ---------- */
+  #hee-trail { position: fixed; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+  #hee-trail svg { position: absolute; left: var(--x); top: var(--y); width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
+    color: var(--c); animation: hee-pop 1.4s var(--ease) forwards; }
+  @keyframes hee-pop {
+    0%   { opacity: 0; transform: rotate(var(--r0)) scale(.2); }
+    25%  { opacity: .6; transform: rotate(var(--r1)) scale(1); }
+    100% { opacity: 0; transform: translateY(-24px) rotate(var(--r2)) scale(.85); }
+  }
+  @media (prefers-reduced-motion: reduce) { #hee-trail { display: none; } }
+
+  /* ================= v3 · Өвөөс урлахуй ================= */
+  .slide::before { display: none; }
+  .hee-top { display: none; }
+  .srcline { margin-top: 18px; font: 500 12px/1.5 var(--f-mono); letter-spacing: .06em; color: var(--muted); max-width: 60ch; }
+  .tagx { display: inline-block; font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 6px; }
+  .tagx.dir { background: var(--forest); color: var(--gold-2); }
+  .tagx.sup { background: rgba(185,155,101,.22); color: #6b5530; }
+  .tagx.gapt { background: rgba(150,61,53,.12); color: var(--oxblood); }
+  .tagx.obs { background: rgba(241,235,221,.12); color: var(--gold-2); }
+  .tagx.exp { background: rgba(185,155,101,.25); color: var(--gold-2); }
+  .bone .tagx.exp, .paper .tagx.exp { color: #6b5530; }
+  /* 02 hook */
+  .hook2-grid { display: grid; grid-template-columns: 520px 1fr; gap: 90px; align-items: center; height: 100%; }
+  .hook2 .photo { height: 720px; }
+  .hook2 .q { font-size: 84px; line-height: 1.02; }
+  .hook2 .q + .q { margin-top: 18px; }
+  /* 03 problem */
+  .problem h2 { font-size: 66px; max-width: 22ch; }
+  .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 46px; }
+  .prob { border-top: 1px solid rgba(241,235,221,.25); padding-top: 22px; }
+  .prob .no { font: italic 500 46px/1 var(--f-display); color: var(--gold); }
+  .prob h4 { font: 500 36px/1.1 var(--f-display); margin: 12px 0 12px; }
+  .prob p { font-size: 19px; line-height: 1.5; color: rgba(241,235,221,.78); margin-bottom: 16px; }
+  .problem .verdict { margin-top: 40px; font: italic 500 32px/1.25 var(--f-display); color: rgba(241,235,221,.9); }
+  .problem .verdict b { font-style: normal; color: var(--gold-2); font-weight: 600; }
+  /* 04 evidence */
+  .study-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; margin-top: 26px; align-items: start; }
+  .study { background: var(--bone); border-radius: 6px; padding: 32px 38px; box-shadow: 0 30px 60px -40px rgba(40,25,10,.5); border-left: 4px solid var(--gold); }
+  .study.main { border-left-color: var(--oxblood); }
+  .study h3 { font: 500 31px/1.12 var(--f-display); margin: 16px 0 12px; }
+  .study .by { font: 500 13px/1.6 var(--f-mono); letter-spacing: .04em; color: var(--muted); }
+  .study .by b { color: var(--ink); font-weight: 600; }
+  .study .facts { margin-top: 18px; border-top: 1px solid var(--line); }
+  .study .facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .study dt { font: 600 11.5px/1.5 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .study dd { font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+  .study dd q { display: block; font: italic 500 21px/1.25 var(--f-display); color: var(--ink); quotes: none; margin-top: 2px; }
+  .study dd small { display: block; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--oxblood); margin: 4px 0 6px; }
+  .study .link { margin-top: 16px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .study .link span { display: block; font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 8px; }
+  .study .note { display: block; margin-top: 12px; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .ev-grid { display: grid; grid-template-columns: 1fr 440px; gap: 56px; margin-top: 28px; }
+  .paper-card { background: var(--bone); border-radius: 6px; padding: 38px 44px; box-shadow: 0 30px 60px -40px rgba(40,25,10,.5); border-left: 4px solid var(--oxblood); }
+  .paper-card h3 { font: 500 40px/1.12 var(--f-display); margin: 18px 0 12px; }
+  .paper-card .by { font: 500 13px/1.5 var(--f-mono); letter-spacing: .06em; color: var(--muted); }
+  .quotes { list-style: none; margin-top: 26px; display: grid; gap: 18px; }
+  .quotes q { display: block; font: italic 500 28px/1.25 var(--f-display); color: var(--ink); quotes: none; }
+  .quotes small { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--oxblood); }
+  .side-ev { display: grid; gap: 22px; align-content: start; }
+  .mini-ev { padding: 26px 28px; border: 1px solid var(--line); border-radius: 6px; background: rgba(241,235,221,.5); }
+  .mini-ev p { font-size: 18px; line-height: 1.5; margin: 14px 0 10px; color: var(--ink-2); }
+  .mini-ev small { font: 500 12px/1.4 var(--f-mono); color: var(--muted); }
+  .mini-ev.gap { border-style: dashed; border-color: rgba(150,61,53,.45); }
+  /* 05 audience extra */
+  .opp .aud { display: flex; flex-direction: column; gap: 8px; margin-top: 26px; font-size: 18px; color: var(--ink-2); }
+  .opp .aud b { color: var(--ink); }
+  /* 06 compare */
+  .scatter .good { display: grid; gap: 12px; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+  .scatter .good b { color: var(--ink); }
+  .scatter .good .conc { margin-top: 10px; font: italic 500 26px/1.25 var(--f-display); color: var(--oxblood); }
+  /* 07 field */
+  .field h2 { font-size: 66px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 34px; margin-top: 34px; align-items: start; }
+  .who-card .pin { height: 330px; border-radius: 8px; }
+  .who-card h4 { font: 500 28px/1.15 var(--f-display); margin: 18px 0 8px; }
+  .who-card p { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .learn { padding-top: 4px; }
+  .learn > p { font: 500 30px/1.25 var(--f-display); margin: 16px 0 18px; }
+  .learn > p b { color: var(--oxblood); font-weight: 600; }
+  .learn .bq { font: italic 500 24px/1.3 var(--f-display); border-left: 3px solid var(--gold); padding-left: 16px; color: var(--ink-2); }
+  .learn .bq small { display: block; margin-top: 8px; font: 500 11.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--muted); }
+  .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 26px; font: 500 13px/1 var(--f-mono); letter-spacing: .04em; }
+  .chain span { padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--bone); }
+  .chain span:last-child { background: var(--forest); color: var(--gold-2); border-color: var(--forest); }
+  .chain i { font-style: normal; color: var(--gold); }
+  /* 08 anatomy */
+  .anat-grid { display: grid; grid-template-columns: 470px 1fr; gap: 90px; align-items: center; height: 100%; }
+  .deel-fig { position: relative; height: 740px; }
+  .deel-fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 8px; display: block; }
+  .hp { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; padding: 0; font: 500 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .hp i { width: 16px; height: 16px; border-radius: 50%; background: var(--oxblood); box-shadow: 0 0 0 4px rgba(241,235,221,.9); flex: none; transition: transform .3s var(--ease); }
+  .hp span { background: rgba(241,235,221,.95); padding: 7px 11px; border-radius: 999px; color: var(--ink); transition: background .3s, color .3s; }
+  .hp.l { flex-direction: row-reverse; }
+  .hp:hover i, .hp.on i { transform: scale(1.35); }
+  .hp.on span { background: var(--forest); color: var(--gold-2); }
+  .anat h2 { font-size: 84px; margin: 18px 0 30px; }
+  .part-panel { border-top: 2px solid var(--oxblood); padding-top: 22px; max-width: 620px; min-height: 230px; }
+  .part-panel h4 { font: 500 52px/1 var(--f-display); }
+  .part-panel p { font-size: 22px; line-height: 1.5; color: var(--ink-2); margin: 16px 0 14px; }
+  .part-panel small { font: 500 12px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .part-panel small.unv { color: var(--oxblood); }
+  .anat .caveat { margin-top: 26px; font-size: 16px; color: var(--muted); max-width: 52ch; }
+  /* 09 intro */
+  .intro-grid { display: grid; grid-template-columns: 560px 1fr; gap: 60px; align-items: center; height: 100%; }
+  .intro h2 { font-size: 72px; }
+  .eq { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 34px 0 28px; }
+  .eq span { font: 500 15px/1 var(--f-mono); letter-spacing: .04em; padding: 11px 14px; border: 1px solid rgba(241,235,221,.25); border-radius: 6px; }
+  .eq i { font-style: normal; color: var(--gold); font: 500 26px/1 var(--f-display); }
+  .shot { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 90px -40px rgba(0,0,0,.7); border: 1px solid rgba(241,235,221,.15); }
+  .shot img { width: 100%; display: block; }
+  .shot .cap { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: var(--forest); color: var(--gold-2); font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  /* 10 journey */
+  .journey h2 { font-size: 66px; }
+  .journey .jr { list-style: none; margin-top: 36px; display: grid; gap: 10px; width: 760px; }
+  .journey .jr li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 15px 20px; background: rgba(241,235,221,.88); border-radius: 8px; font-size: 21px; }
+  .journey .jr b { font: italic 500 30px/1 var(--f-display); color: var(--oxblood); }
+  .journey .st { font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; padding: 7px 10px; border-radius: 6px; }
+  .journey .st.ok { background: var(--forest); color: var(--gold-2); }
+  .journey .st.dev { background: rgba(185,155,101,.3); color: #5e4a28; }
+  .journey .st.plan { border: 1px dashed var(--muted); color: var(--muted); }
+  .journey #zone-assemble { position: absolute; right: 60px; top: 150px; width: 640px; height: 640px; border: 0; }
+  .journey #zone-assemble::before { display: none; }
+  /* 13 roadmap */
+  .road { display: grid; grid-template-columns: 1.2fr 1fr .9fr; gap: 26px; }
+  .phase { border-top: 2px solid var(--gold); padding-top: 20px; }
+  .phase.far { border-top-style: dashed; opacity: .85; }
+  .phase .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+  .phase ul { list-style: none; margin-top: 18px; display: grid; gap: 14px; }
+  .phase li { font: 500 28px/1.2 var(--f-display); color: rgba(241,235,221,.92); padding-left: 22px; position: relative; }
+  .phase li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--oxblood); }
+  /* 14 finale */
+  .finale .closing { font: italic 500 46px/1.2 var(--f-display); color: rgba(241,235,221,.92); margin-bottom: 40px; }
+  .finale .wordmark { font-size: 240px; }
+  .finale .tag { font-size: 36px; }
+  /* appendix */
+  .refs { display: grid; gap: 14px; font-size: 18px; line-height: 1.45; color: var(--ink-2); padding-left: 24px; max-width: 1300px; }
+  .refs i { color: var(--ink); }
+
+  /* ---------- cover painting background ---------- */
+  .cover-art { isolation: isolate; color: var(--bone); background: #10201b; }
+  .cover-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .cover-bg .cb-blur { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(34px) saturate(1.15) brightness(.55); }
+  .cover-bg .cb-art { position: absolute; top: 0; right: 0; width: 50%; height: 100%; object-fit: cover; object-position: 50% 38%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+    animation: cb-drift 24s ease-in-out infinite alternate; }
+  @keyframes cb-drift { from { transform: scale(1.02); } to { transform: scale(1.07); } }
+  .cover-bg .cb-shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(16,32,27,.94) 0%, rgba(16,32,27,.82) 38%, rgba(16,32,27,.25) 62%, rgba(16,32,27,0) 80%),
+                linear-gradient(0deg, rgba(16,32,27,.55) 0%, rgba(16,32,27,0) 30%); }
+  .cover-art .label, .cover-art .hint { color: var(--gold-2); }
+  .cover-art .hint { background: rgba(16,32,27,.72); padding: 9px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .cover-art .wordmark { color: var(--bone); text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+  .cover-art .wordmark span { color: #d0685c; }
+  .cover-art .tag { color: var(--bone); }
+  .cover-art .sub { color: rgba(242,236,226,.75); }
+  .cover-art .chrome { color: rgba(242,236,226,.6); }
+  .cover-art .chrome b { color: var(--bone); }
+  @media (prefers-reduced-motion: reduce) { .cover-bg .cb-art { animation: none; } }
+
+  .bq-row { display: grid; grid-template-columns: 1fr 190px; gap: 22px; align-items: stretch; margin-bottom: 22px; }
+  .bq-row .bq { align-self: center; }
+  .bq-pic { height: 290px; border-radius: 18px; overflow: hidden; position: relative; }
+  .bq-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+
+  /* ---------- problem v4 ---------- */
+  .problem2 .p2-grid { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: center; height: 100%; }
+  .problem2 .display { font-size: 92px; line-height: 1.02; }
+  .p2-list { list-style: none; margin: 46px 0 0; padding: 0; display: grid; gap: 26px; }
+  .p2-list li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; border-top: 1px solid rgba(242,236,226,.14); padding-top: 20px; }
+  .p2-list .no { font: italic 500 34px/1 var(--f-display); color: var(--gold-2); font-variant-numeric: lining-nums; }
+  .p2-list h4 { font: 500 34px/1.1 var(--f-display); color: var(--bone); margin: 0; }
+  .p2-list p { margin: 6px 0 0; font-size: 19px; color: rgba(242,236,226,.62); }
+  .problem2 .verdict { margin-top: 40px; font: italic 500 28px/1.3 var(--f-display); color: rgba(242,236,226,.85); }
+  .problem2 .verdict b { color: var(--gold-2); font-style: normal; font-weight: 500; }
+  .p2-fig { margin: 0 10px 0 0; position: relative; }
+  .p2-fig > * { transform: rotate(2deg); }
+  .p2-fig img { display: block; width: 100%; height: 700px; object-fit: cover; object-position: 50% 30%; border-radius: 6px;
+    box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 0 0 10px #F1EBDD; }
+  .p2-fig figcaption { position: absolute; left: 0; bottom: -46px; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(242,236,226,.5); }
+  .p2-fig::before { content: ""; position: absolute; top: -18px; left: 18%; width: 120px; height: 34px; transform: rotate(-5deg); background: rgba(185,155,101,.55); z-index: 2; }
+</style>
+</head>
+<body data-mode="hero">
+<canvas id="gl"></canvas>
+
+<!-- Монгол хээний symbol-ууд -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ulzii" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" transform="rotate(45 50 50)">
+      <rect x="28" y="28" width="44" height="44" />
+      <path d="M28 43H72M28 57H72M43 28V72M57 28V72" />
+      <path d="M28 43a7.5 7.5 0 1 0 0 14M72 43a7.5 7.5 0 1 1 0 14M43 28a7.5 7.5 0 1 1 14 0M43 72a7.5 7.5 0 1 0 14 0" />
+    </g>
+  </symbol>
+  <symbol id="ugalz" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+      <path d="M10 90C10 45 40 20 70 25C92 29 95 55 78 62C64 68 54 55 62 46C68 40 76 46 72 52" />
+      <path d="M10 90C25 80 30 65 45 62C58 60 62 72 54 76C48 79 44 73 48 70" />
+      <path d="M10 90C40 88 58 92 70 84" />
+    </g>
+  </symbol>
+</svg>
+
+<div id="stage">
+
+  <!-- 01 · НЭЭЛТ -->
+  <section class="slide clear cover cover-art" data-three="none" data-cloth="#10201b" data-title="Нүүр">
+    <div class="cover-bg" aria-hidden="true">
+      <img class="cb-blur" src="assets/img/cover-painting.jpg" alt="" />
+      <img class="cb-art" src="assets/img/cover-painting.jpg" alt="" />
+      <div class="cb-shade"></div>
+    </div>
+    <div id="zone-hero"></div>
+    <div class="label rv" style="--d:.1s">Монгол хувцас урлах дижитал студи</div>
+    <h1 class="wordmark rv" style="--d:.2s">Uran<span>.</span></h1>
+    <p class="tag rv" style="--d:.35s;white-space:nowrap;max-width:none">Өвөөс урлахуй.</p>
+    <p class="sub rv" style="--d:.45s">Танин мэд · Суралц · Урла</p>
+    <div class="hint rv" style="--d:.9s">дараах <i>→</i></div>
+  </section>
+
+  <!-- 02 · HOOK -->
+  <section class="slide bone hook2" data-three="none" data-title="Асуулт">
+    <div class="hook2-grid">
+      <div class="pin photo rv" style="--d:.1s"><img src="assets/img/arvait/khalkh-ekhner.jpg" alt="Халх эхнэр хувцас, зүүсгэл, толгойн засал" style="object-position:50% 20%" /><span class="cap">Халх эхнэр хувцас · Дөрвөн Арвайт</span></div>
+      <div>
+        <p class="display q rv" style="--d:.25s">Бид дээлээ <em>өмсдөг.</em></p>
+        <p class="display q rv" style="--d:.45s">Харин хэрхэн <em>бүтдэгийг</em> нь хэр сайн мэдэх вэ?</p>
+        <p class="lede rv" style="--d:.7s;max-width:36ch;margin-top:40px">Зах, энгэр, нударга, хормой бүр өөрийн хэлбэр, хийц, утгатай. «Халх хувцасны уламжлалт урлал» Соёлын биет бус өвийн үндэсний бүртгэлд багтдаг.</p>
+        <p class="srcline rv" style="--d:.85s">Эх сурвалж: БСШУС сайдын 2019 оны А/759 тушаал (Алтанцэцэг, Болормаа 2025, х.76-д иш татсан)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · АСУУДАЛ -->
+  <section class="slide ink problem problem2" data-three="none" data-title="Асуудал">
+    <div class="p2-grid">
+      <div class="p2-text">
+        <div class="label rv" style="--d:.1s">Бидний харсан асуудал</div>
+        <h2 class="display rv" style="--d:.2s;margin-top:18px">Мэдлэг бий.<br>Гэхдээ <em>тархай.</em></h2>
+        <ol class="p2-list">
+          <li data-step="1"><span class="no">01</span><div><h4>Олон газар тархсан</h4><p>Ном, диссертаци, музейд тусдаа.</p></div></li>
+          <li data-step="2"><span class="no">02</span><div><h4>Танин мэдэх ≠ урлах</h4><p>Соёл, 3D, эсгүүр нэг дор алга.</p></div></li>
+          <li data-step="3"><span class="no">03</span><div><h4>Эсгүүр сурахад удаан</h4><p>СУИС-д 4 жил заадаг.</p></div></li>
+        </ol>
+        <p class="verdict" data-step="4">Судлаачид ч <b>нэгдсэн дижитал сан</b> хэрэгтэй гэж бичсэн.</p>
+      </div>
+      <figure class="p2-fig rv" style="--d:.35s">
+        <img src="assets/img/deel-pattern-sheet.jpg" alt="Гараар зурсан мөртэй дээлийн эсгүүр, тайлбартай" />
+        <figcaption>Гараар зурсан дээлийн эсгүүр · PatternLab · Pinterest</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 · НОТОЛГОО -->
+  <section class="slide paper evidence" data-three="none" data-title="Нотолгоо">
+    <div class="label rv" style="--d:.1s">Үнэхээр ийм асуудал байна уу? · судалгаа</div>
+    <div class="study-grid">
+      <article class="study main rv" style="--d:.2s">
+        <span class="tagx dir">Шууд нотолгоо · Монгол судлаачид</span>
+        <h3>«Монгол хувцасны уламжлалт ур хийцийн системчлэл ба мэдээллийн сан бүрдүүлэх асуудалд»</h3>
+        <p class="by"><b>Ч.Алтанцэцэг</b> · СУИС, Соёл урлаг судлалын хүрээлэн<br /><b>П.Болормаа</b> · ШУТИС, Дизайны тэнхим<br />2025 · «Монголын соёл, урлаг судлал» 26(50), х.74–84</p>
+        <dl class="facts">
+          <div><dt>Юуг судалсан</dt><dd>Халх эхнэр дээлийн хийц, үйл урлалыг ангилж, кодчилсон.</dd></div>
+          <div><dt>Хэрхэн</dt><dd>Техникийн зураг, эсгүүрийн дэлгэмэл, харьцаа, оёдлын зангилааг «технологийн карт» болгосон. MNS ISO 15535, 20685-1 стандартаар.</dd></div>
+          <div><dt>Дүгнэлт</dt><dd><q>«…өөрчлөгдөх, уусах, устах аюулд өртөж байна»</q> <small>х.75</small><q>«Дижитал кодчлол, технологийн картын нэгдсэн систем хөгжүүлэх»</q> <small>х.84</small></dd></div>
+        </dl>
+        <p class="link"><span>Бидэнтэй холбоо</span>Судлаачид мэдлэгийг нэгдсэн дижитал сан болгож, <b>боловсролд</b> ашиглахыг зөвлөсөн. Uran яг тэр мэдлэгийг сурагчдад интерактив хэлбэрээр хүргэнэ.</p>
+      </article>
+      <article class="study rv" style="--d:.35s">
+        <span class="tagx sup">Дэмжих нотолгоо · олон улсын судалгаа</span>
+        <h3>«Digital Inheritance of Traditional Mongolian Robes of the Nayman Tribe»</h3>
+        <p class="by"><b>Hui Shi, Ting Duan, Xiao Yu, Qi Dong</b><br />2023 · «Fibres &amp; Textiles in Eastern Europe» 31(6)<br />DOI 10.2478/ftee-2023-0049</p>
+        <dl class="facts">
+          <div><dt>Юуг судалсан</dt><dd>Найман угсаатны уламжлалт дээлийг дижитал хэлбэрээр хадгалж үлдээх.</dd></div>
+          <div><dt>Хэрхэн</dt><dd>3D биеийн сканнер → хавтгай эсгүүр сэргээх → 3D симуляци.</dd></div>
+        </dl>
+        <p class="link"><span>Бидэнтэй холбоо</span>Дээлийн эсгүүрийг 3D-ээр дүрслэх нь олон улсад хэрэглэгдэж буй арга. Uran ч эсгүүрээс 3D харагдац гаргах чиглэлээр хөгжиж байна, харин <b>Монгол хэлээр, сурагчдад</b>.</p>
+        <small class="note">Хураангуйгаас уншсан</small>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 · ХЭНД -->
+  <section class="slide bone opp" data-three="none" data-title="Хэнд">
+    <div class="label rv" style="--d:.1s">Боломжит зорилтот бүлэг · 2026–2027 хичээлийн жил</div>
+    <div class="opp-grid">
+      <div>
+        <div class="num rv" style="--d:.25s"><span data-count="457076">457,076</span></div>
+        <p class="cap rv" style="--d:.4s">VI–XII ангийн сурагч. Тэд дизайн технологийн хичээлээр <em>хувцас эсгэж, оёж</em> сурдаг.</p>
+        <div class="split rv" style="--d:.55s">
+          <div class="seg a" style="flex:298563"><b>298,563</b><small>дунд · VI–IX</small></div>
+          <div class="seg b" style="flex:158513"><b>158,513</b><small>ахлах · X–XII</small></div>
+        </div>
+        <div class="aud rv" style="--d:.7s">
+          <span><b>Эхний хэрэглэгч:</b> сурагчид, дизайн технологийн багш</span>
+          <span><b>Дараагийн:</b> дизайны оюутан, оёх сонирхолтой залуус, жижиг брэнд</span>
+        </div>
+      </div>
+      <div class="side">
+        <div class="mini rv" style="--d:.5s"><b data-count="913">913</b><small>ерөнхий боловсролын сургууль</small></div>
+        <div class="mini rv" style="--d:.65s"><b data-count="41007">41,007</b><small>үндсэн багш</small></div>
+        <p class="warn rv" style="--d:.8s">Энэ бол <b>боломжит</b> бүлгийн хэмжээ. Асуудал тулгардаг хүний батлагдсан тоо биш.</p>
+      </div>
+    </div>
+    <p class="mono src-line rv" style="--d:.9s">ЭХ СУРВАЛЖ: БОЛОВСРОЛЫН ЯАМ · 2026.12.08 · MOE.GOV.MN/POST/18950298</p>
+  </section>
+
+  <!-- 06 · ОДОО БАЙГАА ШИЙДЭЛ -->
+
+  <!-- 07 · БОДИТ ХҮМҮҮСЭЭС -->
+  <section class="slide bone field" data-three="none" data-title="Бодит хүмүүсээс">
+    <div class="label rv" style="--d:.1s">Талбайн судалгаа</div>
+    <h2 class="display rv" style="--d:.2s;margin-top:16px">Бид мэдлэгийн <em>эзэдтэй</em> нь уулзсан</h2>
+    <div class="field-grid">
+      <div class="who-card rv" style="--d:.3s">
+        <div class="pin"><img src="assets/img/research.jpg" alt="СУИС-ийн оюутан ноутбук дээр 3D хувцасны эсгүүр үзүүлж байна" /><span class="cap">бодит зураг · СУИС</span></div>
+        <h4>СУИС · багш Болорсувд, оюутнууд</h4>
+        <p>Эсгүүрийг хэрхэн заадаг, оюутнууд 3D программ ашигладаг, олон загварыг гараар турших нь удаан.</p>
+      </div>
+      <div class="who-card rv" style="--d:.45s">
+        <div class="pin"><img src="assets/img/arvait/detail-cuff-belt.jpg" alt="Дөрвөн Арвайтын хөх торгон дээлийн нударга, бүс" /><span class="cap">Дөрвөн Арвайт · instagram</span></div>
+        <h4>Дөрвөн Арвайт · Монгол хувцасны брэнд</h4>
+        <p>Хийцийн өөр аргууд, уламжлалт зах, хормой, наран хормой, хувцас ба улирал, уур амьсгалын холбоо.</p>
+      </div>
+      <div class="learn rv" style="--d:.6s">
+        <span class="tagx exp">Бидний сурсан</span>
+        <p>Дээлийн нарийн ширийн хийц бүр <b>шалтгаантай</b>: уур амьсгал, ахуй, бэлгэдэл.</p>
+        <div class="bq-row">
+          <p class="bq">«Дээлийг ар нуруу, бөөр, элэг гэдсийг даарахаас хамгаалан бүслэнэ.»<small>Дөрвөн Арвайт · Instagram reel</small></p>
+          <div class="pin bq-pic"><img src="assets/img/deel-editorial.jpg" alt="Ногоон торгон дээл, мөнгөлөг бүстэй бүсгүй" /><span class="cap">бүс · Pinterest</span></div>
+        </div>
+        <div class="chain"><span>Мэргэжилтний мэдлэг</span><i>→</i><span>Бүтэцтэй мэдээлэл</span><i>→</i><span>Интерактив сургалт</span><i>→</i><span>Урлах</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 10 · ЯАЖ АЖИЛЛАХ ВЭ -->
+
+  <!-- 11 · БОЛОВСРОЛД -->
+
+  <!-- 12 · АХИЦ -->
+
+  <!-- 13 · ДАРААГИЙН АЛХАМ -->
+  <section class="slide ink" data-three="none" data-title="Дараагийн алхам">
+    <div class="plan">
+      <div class="label rv" style="--d:.1s">Дараагийн алхам</div>
+      <h2 class="display rv" style="--d:.2s">Эхлээд <em>баталгаажуулна</em></h2>
+      <div class="road">
+        <div class="phase" data-step="1">
+          <span class="k">Ойрын 1 сар</span>
+          <ul>
+            <li>Эсгүүрээр жинхэнэ дээл оёж, нарийвчлалыг шалгах</li>
+            <li>Хэсэг бүрийн тайлбарыг багш, урлаачаар хянуулах</li>
+            <li>5–10 сурагч, 1–2 багшаар туршуулах</li>
+          </ul>
+        </div>
+        <div class="phase" data-step="2">
+          <span class="k">Дараа нь</span>
+          <ul>
+            <li>3D дээлийг эргүүлж, дарж үзэх</li>
+            <li>Алхамчилсан урлах заавар</li>
+            <li>Нэг сургуульд жижиг туршилт</li>
+          </ul>
+        </div>
+        <div class="phase far" data-step="3">
+          <span class="k">Алсын хараа</span>
+          <ul>
+            <li>Угсаатан бүрийн хувцас</li>
+            <li>Эх сурвалжтай нээлттэй мэдлэгийн сан</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · ТӨГСГӨЛ -->
+  <section class="slide clear finale" data-three="finale" data-cloth="#963D35" data-title="Баярлалаа">
+    <p class="closing rv" style="--d:.1s">Өв соёл хэрэглэгдэж, суралцагдаж байж<br />дараагийн үед дамждаг.</p>
+    <div class="wordmark rv" style="--d:.35s">Uran<span>.</span></div>
+    <p class="tag rv" style="--d:.5s">Монгол хувцас урлах дижитал студи · Өвөөс урлахуй</p>
+    <p class="thanks rv" style="--d:.7s">Баярлалаа</p>
+    <p class="credit">Зураг: Дөрвөн Арвайт (@durvun_arvait_brand) · Pinterest · СУИС · 3D: three.js</p>
+  </section>
+
+  <!-- 15 · ХАВСРАЛТ: ЭХ СУРВАЛЖ -->
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Өмнөх">←</button>
+  <span class="count" id="count">1 / 12</span>
+  <button id="next" aria-label="Дараах">→</button>
+  <button id="fsBtn" title="Бүтэн дэлгэц (F)">⤢</button>
+</div>
+<div class="progressbar" id="bar"></div>
+<div id="hee-trail" aria-hidden="true"></div>
+
+<script>
+/* ================= deck ================= */
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const total = slides.length;
+  let cur = 0, step = 0;
+
+  slides.forEach((s, i) => {
+    const c = document.createElement('div');
+    c.className = 'chrome';
+    c.innerHTML = `<span><b>Uran</b> — ${s.dataset.title || ''}</span><span>${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>`;
+    s.prepend(c);
+  });
+
+  // size matrix (slide 08)
+  const m = document.getElementById('matrix');
+  const sizes = ['XS', 'S', 'M', 'L', 'XL'];
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="1.6"><path d="M4 6h10l6 6-6 6H4z" stroke-dasharray="3 2"/><path d="M8 12h6"/></svg>';
+  if (m) m.innerHTML = '<span></span>' + sizes.map(s => `<span class="h">${s}</span>`).join('') +
+    ['A', 'B', 'C'].map((r, ri) => `<span class="rowl">${r}</span>` +
+      sizes.map((_, si) => `<span class="cell" style="--d:${(ri * 5 + si) * 0.06}s">${check}</span>`).join('')).join('');
+
+  function fit() {
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  const maxStep = s => Math.max(0, ...[...s.querySelectorAll('[data-step], [data-acc]')].map(e => +(e.dataset.step ?? e.dataset.acc)));
+
+  // live count-up: each number climbs from 0 every time its slide opens
+  const timers = new WeakMap();
+  function countUp(el, to, ms, delay = 0) {
+    cancelAnimationFrame(timers.get(el));
+    el.textContent = '0';
+    const t0 = performance.now() + delay;
+    const tick = t => {
+      const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * e).toLocaleString('en-US');
+      if (p < 1) timers.set(el, requestAnimationFrame(tick));
+    };
+    timers.set(el, requestAnimationFrame(tick));
+  }
+  let lastSlide = -1;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    const s = slides[cur];
+    s.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('shown', +e.dataset.step <= step));
+    const mx = s.querySelector('.matrix');
+    if (mx) mx.classList.toggle('lit', step >= 1);
+    document.getElementById('count').textContent = `${cur + 1} / ${total}`;
+    document.getElementById('bar').style.width = `${((cur + 1) / total) * 100}%`;
+    document.body.dataset.mode = s.dataset.three || 'none';
+    const bgc = getComputedStyle(s).backgroundColor;
+    if (bgc && bgc !== 'rgba(0, 0, 0, 0)') document.body.style.background = bgc;
+    history.replaceState(null, '', '#' + (cur + 1));
+    s.querySelectorAll('[data-acc]').forEach(p => p.classList.toggle('open', +p.dataset.acc === step));
+    if (cur !== lastSlide) {
+      lastSlide = cur;
+      s.querySelectorAll('[data-count]').forEach(el => countUp(el, +el.dataset.count, 1600, 550));
+      const v = s.querySelector('#views');
+      if (v) countUp(v, 2000, 1800, 400);
+    }
+    window.dispatchEvent(new CustomEvent('deck', { detail: { slide: s, index: cur, step } }));
+  }
+
+  function next() {
+    if (step < maxStep(slides[cur])) step++;
+    else if (cur < total - 1) { cur++; step = 0; }
+    render();
+  }
+  function prev() {
+    if (step > 0) step--;
+    else if (cur > 0) { cur--; step = maxStep(slides[cur]); }
+    render();
+  }
+  function go(i) { cur = Math.max(0, Math.min(total - 1, i)); step = 0; render(); }
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(total - 1);
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+  });
+  function toggleFs() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+  stage.addEventListener('click', e => {
+    const pn = e.target.closest('[data-acc]');
+    if (pn && !pn.classList.contains('open')) { step = +pn.dataset.acc; render(); return; }
+    if (!e.target.closest('a,button')) next();
+  });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('fsBtn').onclick = toggleFs;
+
+  const h = parseInt(location.hash.slice(1), 10);
+  if (h >= 1 && h <= total) cur = h - 1;
+  window.__deckReady = true;
+  requestAnimationFrame(render);
+  window.__deckRender = render;
+
+  // if three.js fails to load (offline), fall back to CSS backgrounds
+  setTimeout(() => { if (!window.__threeOk) document.body.classList.add('no3d'); }, 6000);
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
+</script>
+<script type="module">
+/* ================= three.js: paper pattern pieces over silk ================= */
+import * as THREE from 'three';
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const bg = new THREE.Color('#efe6d8');
+scene.background = bg;
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(0, 0, 14);
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0x5a4636, 1.25));
+const sun = new THREE.DirectionalLight(0xffe7c8, 2.4);
+sun.position.set(-8, 8, 8);
+sun.shadow.intensity = 0.55;
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 10, bottom: -10, near: 1, far: 40 });
+sun.shadow.radius = 6;
+sun.shadow.bias = -0.0008;
+scene.add(sun);
+const rim = new THREE.PointLight(0xffc9a8, 30, 30);
+rim.position.set(8, -3, 6);
+scene.add(rim);
+
+// ---------- silk cloth ----------
+function weaveTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 512; i += 2) {
+    g.fillStyle = `rgba(90,70,50,${0.025 + Math.random() * 0.03})`;
+    g.fillRect(0, i, 512, 1);
+    g.fillStyle = `rgba(90,70,50,${0.02 + Math.random() * 0.025})`;
+    g.fillRect(i, 0, 1, 512);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 7);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const SEG_X = 140, SEG_Y = 90, CW = 42, CH = 28;
+const clothGeo = new THREE.PlaneGeometry(CW, CH, SEG_X, SEG_Y);
+const base = clothGeo.attributes.position.array.slice();
+const clothMat = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color('#efe6d8'), map: weaveTexture(), roughness: 0.5,
+  sheen: 1, sheenRoughness: 0.32, sheenColor: new THREE.Color('#fff1de'), side: THREE.DoubleSide,
+});
+const cloth = new THREE.Mesh(clothGeo, clothMat);
+cloth.position.z = -3; cloth.rotation.x = -0.12;
+cloth.receiveShadow = true;
+scene.add(cloth);
+
+// ---------- pattern pieces ----------
+const P = (pts) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) p.length === 2 ? s.lineTo(...p) : s.quadraticCurveTo(...p); s.closePath(); return s; };
+const SHAPES = [
+  { label: 'ХАНТААЗ · ӨМНӨ ×2', shape: P([[0,-1.7],[1.15,-1.7],[1.2,0.15],[0.72,0.45,0.72,1.0],[0.35,1.25],[0,-0.25]]) },
+  { label: 'ХАНТААЗ · АР ×1', shape: P([[-1.15,-1.7],[1.15,-1.7],[1.2,0.15],[0.78,0.45,0.75,1.05],[0.32,1.22],[0,1.1,-0.32,1.22],[-0.75,1.05],[-0.78,0.45,-1.2,0.15]]) },
+  { label: 'ДЭЭЛ · ЭНГЭР', shape: P([[-1.05,-2.7],[1.2,-2.7],[1.0,0.7],[0.55,0.95,0.62,1.55],[0.12,1.7],[-0.35,1.25,-0.95,1.05],[-0.55,0.4,-1.05,0.4]]) },
+  { label: 'ХАНЦУЙ ×2', shape: P([[-0.8,-1.5],[0.8,-1.5],[1.15,0.55],[0.65,1.4,0,1.5],[-0.65,1.4,-1.15,0.55]]) },
+  { label: 'ЗАХ ×1', shape: P([[-1.3,-0.28],[1.3,-0.28],[1.35,0.1],[0,0.42,-1.35,0.1]]) },
+  { label: 'ХАЛААС', shape: P([[-0.55,-0.6],[0.55,-0.6],[0.6,0.5],[-0.6,0.5]]) },
+];
+
+function paperTexture(label, w, h) {
+  const W = 512, H = Math.max(96, Math.round(512 * h / w));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, W, H);
+  grd.addColorStop(0, '#e2cda9'); grd.addColorStop(1, '#d3b88e');
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(110,80,40,${Math.random() * 0.06})`; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); }
+  g.strokeStyle = 'rgba(120,85,45,0.16)'; g.lineWidth = 1;
+  const step = W / 16;
+  for (let x = 0; x < W; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y < H; y += step) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  // grain line
+  g.strokeStyle = 'rgba(40,28,20,0.7)'; g.lineWidth = 2.2;
+  const gx = W * 0.5, y0 = H * 0.18, y1 = H * 0.62;
+  if (H > 200) {
+    g.beginPath(); g.moveTo(gx, y0); g.lineTo(gx, y1); g.stroke();
+    g.beginPath(); g.moveTo(gx - 9, y0 + 14); g.lineTo(gx, y0); g.lineTo(gx + 9, y0 + 14); g.stroke();
+    g.beginPath(); g.moveTo(gx - 9, y1 - 14); g.lineTo(gx, y1); g.lineTo(gx + 9, y1 - 14); g.stroke();
+  }
+  g.fillStyle = 'rgba(40,28,20,0.85)';
+  g.font = `500 ${H > 200 ? 26 : 22}px "JetBrains Mono", monospace`;
+  g.textAlign = 'center';
+  g.fillText(label, W / 2, H > 200 ? H * 0.74 : H * 0.62);
+  g.font = 'italic 500 34px "Cormorant Garamond", serif';
+  if (H > 200) g.fillText('uran', W / 2, H * 0.82);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+const pieces = [];
+const group = new THREE.Group();
+scene.add(group);
+
+function buildPieces() {
+  for (const def of SHAPES) {
+    const geo = new THREE.ShapeGeometry(def.shape, 24);
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
+    const pos = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - bb.min.x) / w, (pos.getY(i) - bb.min.y) / h);
+    const mat = new THREE.MeshStandardMaterial({ map: paperTexture(def.label, w, h), roughness: 0.85, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+
+    const pts = def.shape.getPoints(32);
+    const cut = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(p.x, p.y, 0.004))),
+      new THREE.LineBasicMaterial({ color: 0x2a1d16 }));
+    const cx = (bb.min.x + bb.max.x) / 2, cy = (bb.min.y + bb.max.y) / 2;
+    const seam = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(cx + (p.x - cx) * 0.9, cy + (p.y - cy) * 0.92, 0.006))),
+      new THREE.LineDashedMaterial({ color: 0x8a2a22, dashSize: 0.07, gapSize: 0.05 }));
+    seam.computeLineDistances();
+
+    const holder = new THREE.Group();
+    const inner = new THREE.Group();
+    inner.add(mesh, cut, seam);
+    inner.position.set(-cx, -cy, 0);
+    holder.add(inner);
+    holder.userData = { w, h, mesh, phase: Math.random() * Math.PI * 2, cur: null, tgt: null, lift: 0 };
+    mesh.userData.holder = holder;
+    group.add(holder);
+    pieces.push(holder);
+  }
+}
+
+// ---------- screen-space helpers ----------
+const tmpV = new THREE.Vector3();
+function ndcToWorld(nx, ny, z) {
+  tmpV.set(nx, ny, 0.5).unproject(camera);
+  const dir = tmpV.sub(camera.position).normalize();
+  const d = (z - camera.position.z) / dir.z;
+  return camera.position.clone().add(dir.multiplyScalar(d));
+}
+function rectNDC(el) {
+  const r = el.getBoundingClientRect();
+  return { x0: r.left / innerWidth * 2 - 1, x1: r.right / innerWidth * 2 - 1, y0: -(r.bottom / innerHeight) * 2 + 1, y1: -(r.top / innerHeight) * 2 + 1 };
+}
+function worldHeightAt(z) { return 2 * (camera.position.z - z) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); }
+
+// ---------- layouts ----------
+const HERO = [[0.26, 0.30, 1.4, -0.35], [0.70, 0.22, 0.2, 0.28], [0.50, 0.60, 2.4, 0.12], [0.86, 0.60, 0.8, -0.22], [0.22, 0.80, 0.5, 0.55], [0.58, 0.86, 1.8, -0.6]];
+const FIN  = [[0.08, 0.22, 1.2, 0.4], [0.92, 0.25, 0.6, -0.3], [0.10, 0.82, 0.4, -0.5], [0.90, 0.80, 1.5, 0.35], [0.30, 0.08, 2.2, 0.15], [0.72, 0.94, 2.0, -0.2]];
+let mode = 'hero', assembled = false;
+const clothTarget = new THREE.Color('#efe6d8');
+
+function layout() {
+  const slide = document.querySelector('.slide.active');
+  if (!slide || !pieces.length) return;
+  mode = slide.dataset.three || 'none';
+  if (slide.dataset.cloth) clothTarget.set(slide.dataset.cloth);
+
+  if (mode === 'hero' || mode === 'finale') {
+    const zone = mode === 'hero' ? document.getElementById('zone-hero') : document.getElementById('stage');
+    const r = rectNDC(zone);
+    const L = mode === 'hero' ? HERO : FIN;
+    pieces.forEach((p, i) => {
+      const [u, v, z, rz] = L[i];
+      const w = ndcToWorld(r.x0 + (r.x1 - r.x0) * u, r.y1 - (r.y1 - r.y0) * v, z);
+      const s = worldHeightAt(z) / (mode === 'hero' ? 4.6 : 6.2) / 2.4;
+      p.userData.tgt = { pos: w, rot: new THREE.Euler(0.15 * Math.sin(i * 2), 0.25 * Math.cos(i * 3), rz), s, float: 1 };
+    });
+  } else if (mode === 'assemble' && assembled) {
+    const r = rectNDC(document.getElementById('zone-assemble'));
+    const cols = 3, rows = 2, z = 0.6;
+    const a = ndcToWorld(r.x0, r.y0, z), b = ndcToWorld(r.x1, r.y1, z);
+    const cw = (b.x - a.x) / cols, ch = (b.y - a.y) / rows;
+    pieces.forEach((p, i) => {
+      const c = i % cols, row = Math.floor(i / cols);
+      const pos = new THREE.Vector3(a.x + cw * (c + 0.5), b.y - ch * (row + 0.5), z);
+      const s = Math.min(cw / p.userData.w, ch / p.userData.h) * 0.78;
+      p.userData.tgt = { pos, rot: new THREE.Euler(0, 0, (i % 2 ? 1 : -1) * 0.04), s, float: 0.15 };
+    });
+  } else {
+    // park pieces below the frame
+    pieces.forEach((p, i) => {
+      const from = p.userData.cur ? p.userData.cur.pos : new THREE.Vector3(0, 0, 0);
+      p.userData.tgt = { pos: new THREE.Vector3(from.x, -9 - i * 0.6, 1), rot: new THREE.Euler(0.6, 0.4, i), s: p.userData.tgt ? p.userData.tgt.s : 0.6, float: 0 };
+    });
+  }
+  pieces.forEach(p => {
+    if (!p.userData.cur) {
+      const t = p.userData.tgt;
+      p.userData.cur = { pos: t.pos.clone().add(new THREE.Vector3(0, -8, 0)), rot: new THREE.Vector3(t.rot.x + 1, t.rot.y, t.rot.z - 1), s: t.s };
+    }
+  });
+}
+
+addEventListener('deck', e => {
+  assembled = e.detail.slide.dataset.three === 'assemble' && e.detail.step >= 3;
+  layout();
+});
+
+// ---------- input ----------
+const mouse = new THREE.Vector2(0, 0), mouseS = new THREE.Vector2(0, 0);
+let ripple = 0, lastMove = 0;
+const ray = new THREE.Raycaster();
+let hovered = null;
+const rippleLocal = new THREE.Vector3(999, 999, 0);
+// 3D stays still when the pointer moves; the ornament trail below follows the pointer instead.
+const FOLLOW_POINTER = false;
+if (FOLLOW_POINTER) addEventListener('pointermove', e => {
+  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ripple = Math.min(1, ripple + 0.08);
+  lastMove = performance.now();
+});
+
+// ---------- resize ----------
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  layout();
+}
+addEventListener('resize', () => requestAnimationFrame(resize));
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+const clothPlane = new THREE.Plane();
+const hit = new THREE.Vector3();
+const inv = new THREE.Matrix4();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  mouseS.lerp(mouse, 1 - Math.exp(-dt * 4));
+
+  // cloth color
+  clothMat.color.lerp(clothTarget, 1 - Math.exp(-dt * 2));
+  bg.copy(clothMat.color).multiplyScalar(0.92);
+
+  // ripple point (mouse projected onto cloth plane)
+  ray.setFromCamera(mouse, camera);
+  cloth.updateMatrixWorld();
+  clothPlane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 0, 1).applyQuaternion(cloth.quaternion), cloth.position);
+  if (ray.ray.intersectPlane(clothPlane, hit)) {
+    inv.copy(cloth.matrixWorld).invert();
+    rippleLocal.lerp(hit.applyMatrix4(inv), 0.2);
+  }
+  ripple *= Math.exp(-dt * (performance.now() - lastMove > 200 ? 1.2 : 0.2));
+
+  // waves
+  const pos = clothGeo.attributes.position.array;
+  const amp = mode === 'finale' ? 0.5 : 0.36;
+  for (let i = 0; i < pos.length; i += 3) {
+    const x = base[i], y = base[i + 1];
+    let z = amp * Math.sin(x * 0.28 + t * 0.55) * Math.cos(y * 0.24 + t * 0.38)
+          + 0.16 * Math.sin((x + y) * 0.55 + t * 0.9)
+          + 0.07 * Math.sin(x * 1.3 - t * 1.4 + y * 0.4);
+    const dx = x - rippleLocal.x, dy = y - rippleLocal.y, d2 = dx * dx + dy * dy;
+    if (d2 < 60) { const d = Math.sqrt(d2); z += 0.55 * ripple * Math.exp(-d2 * 0.08) * Math.sin(d * 2.2 - t * 5); }
+    pos[i + 2] = z;
+  }
+  clothGeo.attributes.position.needsUpdate = true;
+  clothGeo.computeVertexNormals();
+
+  // hover
+  if (FOLLOW_POINTER && pieces.length && mode !== 'none') {
+    const hits = ray.intersectObjects(pieces.map(p => p.userData.mesh), false);
+    hovered = hits.length ? hits[0].object.userData.holder : null;
+  } else hovered = null;
+
+  // pieces
+  const k = 1 - Math.exp(-dt * 2.6);
+  for (const p of pieces) {
+    const u = p.userData, tg = u.tgt, c = u.cur;
+    if (!tg || !c) continue;
+    u.lift += ((p === hovered ? 1 : 0) - u.lift) * (1 - Math.exp(-dt * 8));
+    const fl = tg.float;
+    const target = tg.pos.clone();
+    target.y += Math.sin(t * 0.8 + u.phase) * 0.18 * fl;
+    target.x += mouseS.x * 0.35 * fl * (1 + tg.pos.z * 0.2);
+    target.y += mouseS.y * 0.2 * fl * (1 + tg.pos.z * 0.2);
+    target.z += u.lift * 0.8;
+    c.pos.lerp(target, k);
+    c.rot.x += (tg.rot.x * (1 - u.lift) + Math.sin(t * 0.6 + u.phase) * 0.12 * fl - mouseS.y * 0.15 * fl - c.rot.x) * k;
+    c.rot.y += (tg.rot.y * (1 - u.lift) + Math.cos(t * 0.5 + u.phase) * 0.15 * fl + mouseS.x * 0.2 * fl - c.rot.y) * k;
+    c.rot.z += (tg.rot.z - c.rot.z) * k;
+    c.s += (tg.s * (1 + u.lift * 0.08) - c.s) * k;
+    p.position.copy(c.pos);
+    p.rotation.set(c.rot.x, c.rot.y, c.rot.z);
+    p.scale.setScalar(c.s);
+  }
+
+  camera.position.x += (mouseS.x * 0.35 - camera.position.x) * k;
+  camera.position.y += (mouseS.y * 0.2 - camera.position.y) * k;
+  camera.lookAt(0, 0, 0);
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+await document.fonts.ready;
+buildPieces();
+resize();
+window.__threeOk = true;
+document.body.classList.remove('no3d');
+frame();
+</script>
+<script>
+/* ================= хээ угалз trail ================= */
+(() => {
+  const layer = document.getElementById('hee-trail');
+  const ornaments = ['ulzii', 'ugalz'];
+  const colors = ['#c49a3a', '#b8262f', '#1f3f86', 'var(--gold-2)'];
+  const SPACING_PX = 110, MAX_ON_SCREEN = 10;
+  let lastX = -999, lastY = -999, index = 0;
+
+  addEventListener('pointermove', e => {
+    if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < SPACING_PX) return;
+    lastX = e.clientX; lastY = e.clientY;
+    if (layer.childElementCount >= MAX_ON_SCREEN) layer.firstElementChild.remove();
+
+    const ornament = ornaments[index % ornaments.length];
+    const size = ornament === 'ulzii' ? 34 + Math.random() * 14 : 44 + Math.random() * 16;
+    const turn = (Math.random() * 2 - 1) * 45;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = `<use href="#${ornament}" />`;
+    svg.style.cssText = `--x:${e.clientX}px;--y:${e.clientY}px;--sz:${size}px;--c:${colors[index % colors.length]};` +
+      `--r0:${turn - 40}deg;--r1:${turn}deg;--r2:${turn + 25}deg`;
+    svg.addEventListener('animationend', () => svg.remove());
+    layer.append(svg);
+    index++;
+  });
+})();
+</script>
+
+</body>
+</html>

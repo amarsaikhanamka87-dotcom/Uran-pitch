@@ -10,16 +10,19 @@
 <style>
   /* Editorial atelier deck: bone paper, ink, oxblood thread. 1600×900 stage scaled to fit. */
   :root {
-    --bone: #f4efe4;
-    --paper: #e8dfd1;
+    --bone: #F1EBDD;
+    --paper: #E7DECD;
     --kraft: #d6bf9c;
-    --ink: #131a2e;
-    --ink-2: #3a4058;
-    --muted: #8a7b6e;
-    --oxblood: #1f3f86;
-    --thread: #b8262f;
-    --gold: #c49a3a;
-    --line: rgba(26, 21, 18, 0.14);
+    --ink: #171717;
+    --ink-2: #3f3a33;
+    --forest: #182B26;
+    --forest-2: #22382F;
+    --muted: #857867;
+    --oxblood: #963D35;
+    --thread: #963D35;
+    --gold: #B99B65;
+    --gold-2: #D2B98A;
+    --line: rgba(23, 23, 23, 0.14);
     --f-display: "Cormorant Garamond", "Didot", Georgia, serif;
     --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
     --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -49,10 +52,10 @@
   .slide.active { opacity: 1; pointer-events: auto; visibility: visible; transform: none; transition: opacity 0.7s ease, transform 0.9s var(--ease), visibility 0s; }
   .slide.bone { background: var(--bone); }
   .slide.paper { background: var(--paper); }
-  .slide.ink { background: var(--ink); color: var(--bone); }
+  .slide.ink { background: var(--forest); color: var(--bone); }
   .slide.clear { background: transparent; }
   body.no3d .slide.clear { background: radial-gradient(120% 90% at 70% 40%, #f7f1e7, #e4d8c6); }
-  body.no3d .slide.clear.finale { background: radial-gradient(120% 90% at 50% 40%, #2a4d9a, #0f1a3d); }
+  body.no3d .slide.clear.finale { background: radial-gradient(120% 90% at 50% 40%, #2c4a41, #0f1d19); }
 
   /* grain overlay */
   .slide::after {
@@ -72,10 +75,10 @@
 
   /* ---------- type ---------- */
   .label { font: 500 14px/1.2 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--thread); }
-  .ink .label { color: #e2b860; }
+  .ink .label { color: var(--gold-2); }
   .display { font-family: var(--f-display); font-weight: 500; letter-spacing: -0.02em; line-height: 0.95; }
   .display em { font-style: italic; color: var(--oxblood); }
-  .ink .display em { color: #e8c46a; }
+  .ink .display em { color: var(--gold-2); }
   h2.display { font-size: 84px; }
   .lede { font-size: 26px; line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
   .ink .lede { color: rgba(242, 236, 226, 0.72); }
@@ -107,7 +110,7 @@
           border: 1px solid var(--line); font: 500 14px/1 var(--f-mono); letter-spacing: 0.06em; }
   .ink .chip { border-color: rgba(242,236,226,.22); color: rgba(242,236,226,.85); }
   .sticker { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--oxblood); color: var(--bone);
-             font: italic 500 34px/1 var(--f-display); transform: rotate(-4deg); box-shadow: 0 18px 30px -16px rgba(31,63,134,.6); }
+             font: italic 500 34px/1 var(--f-display); transform: rotate(-4deg); box-shadow: 0 18px 30px -16px rgba(150,61,53,.6); }
   .arrow { font: 300 64px/1 var(--f-display); color: var(--muted); }
 
   /* ---------- reveal ---------- */
@@ -146,17 +149,17 @@
   /* ---------- 03 why ---------- */
   .why h2 { margin-bottom: 44px; }
   .why .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .why .card { background: #1c2540; border: 1px solid rgba(242,236,226,.08); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
+  .why .card { background: var(--forest-2); border: 1px solid rgba(242,236,226,.08); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
   .why .card .img { height: 220px; position: relative; }
   .why .card .img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.02); }
-  .why .card .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, #1c2540); }
+  .why .card .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--forest-2)); }
   .why .card .body { padding: 6px 26px 26px; }
-  .why .card .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e2b860; }
+  .why .card .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
   .why .card .big { font: 500 58px/1 var(--f-display); margin: 14px 0 12px; }
   .why .card .big.sm { font-size: 38px; line-height: 1.05; }
   .why .card .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .why .verdict { margin-top: 34px; font: italic 500 34px/1.2 var(--f-display); color: rgba(242,236,226,.9); }
-  .why .verdict b { font-style: normal; color: #e8c46a; font-weight: 600; }
+  .why .verdict b { font-style: normal; color: var(--gold-2); font-weight: 600; }
 
   /* ---------- 04 research ---------- */
   .research { display: grid; grid-template-columns: 640px 1fr; gap: 90px; align-items: center; }
@@ -200,7 +203,7 @@
   .measure .row span:first-child { color: rgba(242,236,226,.6); }
   .measure .row span:last-child { text-align: right; font-size: 20px; }
   .measure .bar { height: 6px; border-radius: 3px; background: rgba(242,236,226,.12); overflow: hidden; }
-  .measure .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #e8c46a); border-radius: 3px; transition: width 1.2s var(--ease); }
+  .measure .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius: 3px; transition: width 1.2s var(--ease); }
   .shown .measure .bar i { width: var(--w); }
   .measure .u { font: 500 12px/1.5 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(242,236,226,.45); }
   #zone-assemble { flex: 1; border: 1.5px dashed rgba(26,21,18,.35); border-radius: 24px; position: relative; }
@@ -224,7 +227,7 @@
   .startup h2 { font-size: 78px; margin: 22px 0 0; }
   .startup .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
   .startup .designs .pin { height: 290px; border-radius: 20px; }
-  .matrix { background: #1c2540; border-radius: 28px; padding: 36px; border: 1px solid rgba(242,236,226,.08); }
+  .matrix { background: var(--forest-2); border-radius: 28px; padding: 36px; border: 1px solid rgba(242,236,226,.08); }
   .matrix .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
   .matrix .top span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,226,.55); }
   .matrix .grid { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 10px; align-items: center; }
@@ -239,7 +242,7 @@
   /* ---------- 11 progress ---------- */
   .progress h2 { font-size: 72px; margin: 22px 0 40px; }
   .acc { display: flex; gap: 20px; height: 540px; }
-  .acc .pn { flex: 1; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; cursor: pointer; background: #1c2540; color: var(--bone);
+  .acc .pn { flex: 1; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; cursor: pointer; background: var(--forest-2); color: var(--bone);
              transition: flex 0.9s var(--ease); }
   .acc .pn.open { flex: 3.6; cursor: default; }
   .acc .pn > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .8s ease; filter: saturate(.7) brightness(.75); }
@@ -247,13 +250,13 @@
   .acc .ink-pn { background: var(--ink); }
   .acc .rail { position: absolute; left: 0; bottom: 0; top: 0; width: 100%; padding: 30px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px;
                writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; transition: opacity .4s ease; background: linear-gradient(to left, rgba(20,14,10,.0), rgba(20,14,10,.35)); }
-  .acc .rail span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e8c46a; }
+  .acc .rail span { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
   .acc .rail b { font: 500 32px/1 var(--f-display); color: var(--bone); }
   .acc .pn.open .rail { opacity: 0; pointer-events: none; }
   .acc .content { position: absolute; inset: auto 0 0 0; padding: 36px; opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
   .acc .pn.open .content { opacity: 1; transform: none; transition: opacity .6s ease .45s, transform .8s var(--ease) .45s; }
   .acc .content.over { left: 22px; right: 22px; bottom: 22px; padding: 24px 28px; background: rgba(242,236,226,.93); backdrop-filter: blur(8px); border-radius: 22px; color: var(--ink); max-width: 640px; }
-  .acc .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e2b860; }
+  .acc .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
   .acc .over .k { color: var(--thread); }
   .acc .who { display: flex; align-items: center; gap: 8px; margin-top: 14px; font: 600 17px/1 var(--f-body); }
   .acc .who i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: italic 500 20px/1 var(--f-display); background: var(--oxblood); color: var(--bone); }
@@ -262,7 +265,7 @@
   .acc .ink-pn .who i { box-shadow: 0 0 0 2px var(--ink); }
   .acc .meta { font: 500 30px/1.2 var(--f-display); margin: 22px 0 30px; }
   .acc .count { font: 500 150px/0.85 var(--f-display); letter-spacing: -0.04em; }
-  .acc .count small { font-size: .5em; color: #e8c46a; }
+  .acc .count small { font-size: .5em; color: var(--gold-2); }
   .acc .views { margin-top: 18px; font: 500 14px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(242,236,226,.6); display: flex; align-items: center; gap: 10px; }
   .acc .views i { width: 8px; height: 8px; border-radius: 50%; background: #7fd18b; box-shadow: 0 0 0 0 rgba(127,209,139,.6); animation: pulse 1.8s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(127,209,139,0); } 100% { box-shadow: 0 0 0 0 rgba(127,209,139,0); } }
@@ -272,22 +275,22 @@
   .plan h2 { font-size: 84px; margin: 18px 0 44px; }
   .nx { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding-top: 38px; }
   .nx::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 2px; opacity: .45;
-                background: repeating-linear-gradient(90deg, #e8c46a 0 14px, transparent 14px 26px); }
+                background: repeating-linear-gradient(90deg, var(--gold-2) 0 14px, transparent 14px 26px); }
   .nx-card { position: relative; }
   .nx-card::before { content: ""; position: absolute; top: -33px; left: 30px; width: 14px; height: 14px; border-radius: 50%;
-                     background: #e8c46a; box-shadow: 0 0 0 7px var(--ink); }
+                     background: var(--gold-2); box-shadow: 0 0 0 7px var(--ink); }
   .nx-card .ph { position: relative; height: 390px; border-radius: 26px; overflow: hidden; }
   .nx-card .ph img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform 1.4s var(--ease); }
   .nx-card.shown .ph img { transform: scale(1.04); }
   .nx-card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(27,22,19,.85)); }
   .nx-card .no { position: absolute; left: 26px; bottom: 10px; z-index: 1; font: italic 500 140px/0.8 var(--f-display); color: var(--bone); letter-spacing: -0.04em; }
   .nx-card h4 { font: 500 40px/1.05 var(--f-display); margin: 24px 0 10px; }
-  .nx-card small { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e8c46a; }
+  .nx-card small { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
 
   /* ---------- 13 finale ---------- */
   .finale { color: var(--bone); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   .finale .wordmark { font: italic 500 330px/0.8 var(--f-display); letter-spacing: -0.04em; }
-  .finale .wordmark span { color: #e8c46a; }
+  .finale .wordmark span { color: var(--gold-2); }
   .finale .tag { font: 500 48px/1.1 var(--f-display); margin-top: 36px; }
   .finale .thanks { margin-top: 46px; font: 500 15px/1 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: rgba(242,236,226,.7); }
   .finale .credit { position: absolute; bottom: 40px; left: 0; right: 0; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,226,.4); }
@@ -305,7 +308,7 @@
            background: rgba(26,21,18,.94); color: var(--bone); border-radius: 20px; padding: 24px 28px; font-size: 16px; line-height: 1.6;
            opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); backdrop-filter: blur(10px); }
   #notes.open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-  #notes h5 { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #e8c46a; margin-bottom: 12px; }
+  #notes h5 { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 12px; }
   #notes .src { margin-top: 12px; font-size: 13.5px; color: rgba(242,236,226,.55); }
   aside.notes { display: none; }
 
@@ -313,7 +316,7 @@
   /* алхан хээ: slide бүрийн доод хүрээ */
   .slide::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 2; pointer-events: none; opacity: .85;
     background: var(--thread) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M0 17H6V5H17V13H11V9M17 13V17H22' fill='none' stroke='%23e8c46a' stroke-width='2'/></svg>") repeat-x 0 50% / 22px 22px; }
-  .slide.ink::before { background-color: #0c1226; }
+  .slide.ink::before { background-color: #10201b; }
   .hee-top { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--oxblood) 0 40px, var(--gold) 40px 44px, var(--thread) 44px 84px, var(--gold) 84px 88px); opacity: .9; }
 
   /* өлзий хээ, хамар угалз */
@@ -327,14 +330,14 @@
   /* зураг оруулах slot: зураг байвал тэр гарна, байхгүй бол хээтэй хоосон хүрээ */
   .slot { position: relative; border-radius: 22px; overflow: hidden;
     background: #e9e0cd url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><path d='M0 34H12V10H34V26H22V18M34 26V34H44' fill='none' stroke='%23c49a3a' stroke-opacity='.16' stroke-width='2'/></svg>") repeat; }
-  .ink .slot { background-color: #1c2540; }
+  .ink .slot { background-color: var(--forest-2); }
   .slot > img, .slot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
   .slot .ph { position: absolute; inset: 14px; border: 1.5px dashed rgba(196,154,58,.7); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 12px;
     font: 500 13px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
   .slot .ph small { font-size: 10.5px; letter-spacing: .04em; text-transform: none; opacity: .75; }
   .slot .cap { z-index: 2; }
   .todo { color: var(--gold); border-bottom: 1.5px dashed currentColor; }
-  .ink .todo { color: #e8c46a; }
+  .ink .todo { color: var(--gold-2); }
 
   /* ---------- Дээл · соёл ---------- */
   .deel { display: grid; grid-template-columns: 440px 1fr; gap: 90px; align-items: center; height: 100%; }
@@ -363,18 +366,18 @@
   .arvait .ig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .arvait .ig .slot { aspect-ratio: 4 / 5; border-radius: 16px; }
   .arvait .handle { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 500 15px/1 var(--f-mono); letter-spacing: .06em; color: rgba(244,239,228,.75); }
-  .arvait .handle .ring { width: 44px; height: 44px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--gold), var(--thread), #2a4d9a, var(--gold)); }
-  .arvait .handle .ring b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--ink); font: italic 500 20px/1 var(--f-display); color: #e8c46a; }
+  .arvait .handle .ring { width: 44px; height: 44px; border-radius: 50%; padding: 3px; background: conic-gradient(var(--gold), var(--thread), #2c4a41, var(--gold)); }
+  .arvait .handle .ring b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--ink); font: italic 500 20px/1 var(--f-display); color: var(--gold-2); }
   .arvait h2 { font-size: 66px; margin: 20px 0 30px; }
   .facts { display: flex; flex-direction: column; gap: 18px; }
   .fact { display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start; }
   .fact .ulzii.sm { width: 46px; height: 46px; }
   .fact b { display: block; font: 500 28px/1.1 var(--f-display); color: var(--bone); margin-bottom: 4px; }
   .fact p { font-size: 17px; line-height: 1.45; color: rgba(244,239,228,.7); }
-  .reel { position: relative; height: 600px; border-radius: 34px; border: 6px solid #0c1226; box-shadow: 0 40px 70px -40px rgba(0,0,0,.8); }
+  .reel { position: relative; height: 600px; border-radius: 34px; border: 6px solid #10201b; box-shadow: 0 40px 70px -40px rgba(0,0,0,.8); }
   .reel .slot { position: absolute; inset: 0; border-radius: 28px; }
   .reel .stats { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 3; padding: 14px 16px; border-radius: 18px; background: rgba(12,18,38,.82); backdrop-filter: blur(6px); color: var(--bone); }
-  .reel .stats .k { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #e8c46a; }
+  .reel .stats .k { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
   .reel .stats p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
 
   /* ---------- Багш ---------- */
@@ -382,6 +385,329 @@
   .teacher .slot { height: 720px; transform: rotate(-2deg); }
   .teacher q { display: block; font: italic 500 54px/1.15 var(--f-display); quotes: "«" "»"; margin: 28px 0 36px; max-width: 20ch; }
   .teacher .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+  /* ---------- шинэ өнцөг: боловсрол ---------- */
+  .opp .opp-grid { display:grid; grid-template-columns: 1fr 380px; gap: 70px; margin-top: 70px; align-items: end; }
+  .opp .num { font: 500 220px/1 var(--f-display); color: var(--oxblood); letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+  .opp .cap { font-size: 30px; line-height: 1.35; color: var(--ink-2); max-width: 30ch; margin-top: 18px; }
+  .opp .cap em { font-style: normal; color: var(--thread); font-weight: 600; }
+  .opp .split { display: flex; gap: 6px; margin-top: 34px; height: 74px; max-width: 900px; }
+  .opp .seg { border-radius: 10px; padding: 12px 18px; color: #f4efe4; display: flex; flex-direction: column; justify-content: center; }
+  .opp .seg.a { background: var(--forest); } .opp .seg.b { background: var(--thread); }
+  .opp .seg b { font: 600 24px/1 var(--f-body); } .opp .seg small { font: 500 12px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin-top: 4px; }
+  .opp .mini { border-top: 2px solid var(--ink); padding: 16px 0 26px; }
+  .opp .mini b { display: block; font: 500 80px/1.05 var(--f-display); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; margin-bottom: 6px; }
+  .opp .mini small { font: 500 13px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .opp .warn { font-size: 18px; line-height: 1.45; color: var(--ink-2); border-left: 3px solid var(--gold); padding-left: 14px; }
+  .src-line { position: absolute; left: 96px; bottom: 50px; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+  .ink .src-line { color: rgba(242,236,226,.55); }
+  .ladder .steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; height: 400px; align-items: end; margin-top: 40px; }
+  .ladder .st { height: var(--h); background: var(--forest-2); border: 1px solid rgba(242,236,226,.1); border-radius: 18px 18px 6px 6px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ladder .st i { font: italic 500 44px/1 var(--f-display); color: rgba(242,236,226,.55); }
+  .ladder .st span { font-size: 16px; line-height: 1.35; color: rgba(242,236,226,.75); }
+  .ladder .st.hi { background: var(--gold-2); border-color: var(--gold-2); }
+  .ladder .st.hi i { color: #171717; } .ladder .st.hi span { color: #171717; } .ladder .st.hi b { font-weight: 700; }
+  .ladder .verdict { margin-top: 34px; font: italic 500 34px/1.2 var(--f-display); color: rgba(242,236,226,.9); }
+  .ladder .verdict b { font-style: normal; color: var(--gold-2); font-weight: 600; }
+  .scatter h2 { font-size: 60px; max-width: 24ch; }
+  .scatter .scatter-grid { display: grid; grid-template-columns: 1fr 340px; gap: 44px; margin-top: 34px; align-items: start; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .cmp th { font: 500 11.5px/1.25 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 0 6px 12px; vertical-align: bottom; }
+  .cmp td { text-align: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 20px; }
+  .cmp td:first-child { text-align: left; font-size: 17px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .cmp td.y { color: var(--oxblood); } .cmp td.p { color: var(--gold); } .cmp td.n { color: rgba(26,21,18,.3); }
+  .cmp tr.uran td { background: var(--oxblood); color: var(--gold-2); border-top: none; }
+  .cmp tr.uran td:first-child { color: #f4efe4; font: italic 600 24px/1 var(--f-display); border-radius: 10px 0 0 10px; padding-left: 14px; }
+  .cmp tr.uran td:last-child { border-radius: 0 10px 10px 0; }
+  .scatter blockquote { border-left: 4px solid var(--thread); padding: 6px 0 6px 22px; }
+  .scatter blockquote p { font: italic 500 34px/1.2 var(--f-display); color: var(--ink); }
+  .scatter blockquote em { color: var(--oxblood); }
+  .scatter blockquote cite { display: block; margin-top: 16px; font: 500 12px/1.5 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+  .studio .card .img { height: 190px; }
+  .studio .card .desc { font-size: 16px; line-height: 1.45; color: rgba(242,236,226,.72); margin-top: 4px; }
+  /* ---------- хээ угалз: хулганыг дагана ---------- */
+  #hee-trail { position: fixed; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+  #hee-trail svg { position: absolute; left: var(--x); top: var(--y); width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
+    color: var(--c); animation: hee-pop 1.4s var(--ease) forwards; }
+  @keyframes hee-pop {
+    0%   { opacity: 0; transform: rotate(var(--r0)) scale(.2); }
+    25%  { opacity: .6; transform: rotate(var(--r1)) scale(1); }
+    100% { opacity: 0; transform: translateY(-24px) rotate(var(--r2)) scale(.85); }
+  }
+  @media (prefers-reduced-motion: reduce) { #hee-trail { display: none; } }
+
+  /* ================= v3 · Өвөөс урлахуй ================= */
+  .slide::before { display: none; }
+  .hee-top { display: none; }
+  .srcline { margin-top: 18px; font: 500 12px/1.5 var(--f-mono); letter-spacing: .06em; color: var(--muted); max-width: 60ch; }
+  .tagx { display: inline-block; font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 6px; }
+  .tagx.dir { background: var(--forest); color: var(--gold-2); }
+  .tagx.sup { background: rgba(185,155,101,.22); color: #6b5530; }
+  .tagx.gapt { background: rgba(150,61,53,.12); color: var(--oxblood); }
+  .tagx.obs { background: rgba(241,235,221,.12); color: var(--gold-2); }
+  .tagx.exp { background: rgba(185,155,101,.25); color: var(--gold-2); }
+  .bone .tagx.exp, .paper .tagx.exp { color: #6b5530; }
+  /* 02 hook */
+  .hook2-grid { display: grid; grid-template-columns: 520px 1fr; gap: 90px; align-items: center; height: 100%; }
+  .hook2 .photo { height: 720px; }
+  .hook2 .q { font-size: 84px; line-height: 1.02; }
+  .hook2 .q + .q { margin-top: 18px; }
+  /* 03 problem */
+  .problem h2 { font-size: 66px; max-width: 22ch; }
+  .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 46px; }
+  .prob { border-top: 1px solid rgba(241,235,221,.25); padding-top: 22px; }
+  .prob .no { font: italic 500 46px/1 var(--f-display); color: var(--gold); }
+  .prob h4 { font: 500 36px/1.1 var(--f-display); margin: 12px 0 12px; }
+  .prob p { font-size: 19px; line-height: 1.5; color: rgba(241,235,221,.78); margin-bottom: 16px; }
+  .problem .verdict { margin-top: 40px; font: italic 500 32px/1.25 var(--f-display); color: rgba(241,235,221,.9); }
+  .problem .verdict b { font-style: normal; color: var(--gold-2); font-weight: 600; }
+  /* 04 evidence */
+  .study-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; margin-top: 26px; align-items: stretch; }
+  .study:not(.main) { display: flex; flex-direction: column; }
+  .study:not(.main) > .tagx { align-self: flex-start; }
+  .study-pic { flex: 1; min-height: 120px; margin-top: 18px; border-radius: 6px; }
+  .study-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .study { background: var(--bone); border-radius: 6px; padding: 32px 38px; box-shadow: 0 30px 60px -40px rgba(40,25,10,.5); border-left: 4px solid var(--gold); }
+  .study.main { border-left-color: var(--oxblood); }
+  .study h3 { font: 500 31px/1.12 var(--f-display); margin: 16px 0 12px; }
+  .study .by { font: 500 13px/1.6 var(--f-mono); letter-spacing: .04em; color: var(--muted); }
+  .study .by b { color: var(--ink); font-weight: 600; }
+  .study .facts { margin-top: 18px; border-top: 1px solid var(--line); }
+  .study .facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .study dt { font: 600 11.5px/1.5 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .study dd { font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+  .study dd q { display: block; font: italic 500 21px/1.25 var(--f-display); color: var(--ink); quotes: none; margin-top: 2px; }
+  .study dd small { display: block; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--oxblood); margin: 4px 0 6px; }
+  .study .link { margin-top: 16px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .study .link span { display: block; font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 8px; }
+  .study .note { display: block; margin-top: 12px; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .future-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; height: 100%; align-items: center; }
+  .future h2 { font-size: 96px; line-height: 1.02; margin: 22px 0 56px; }
+  .future-steps { list-style: none; display: grid; gap: 34px; }
+  .future-steps li { display: grid; grid-template-columns: 76px 1fr; gap: 22px; align-items: start; padding-top: 26px; border-top: 1px solid rgba(241,235,221,.18); }
+  .future-steps b { font: 400 54px/1 var(--f-display); color: var(--gold); }
+  .future-steps h4 { font: 500 36px/1.1 var(--f-display); color: var(--bone); }
+  .future-steps p { margin-top: 8px; font-size: 20px; line-height: 1.45; color: rgba(241,235,221,.7); }
+  .future-pics { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; height: 760px; margin-top: -30px; }
+  .future-pics .pin { min-height: 0; position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+  .future-pics .pin.tall { grid-row: 1 / 3; }
+  .future-pics img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .future-cap { position: absolute; left: 0; bottom: -34px; font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); }
+  .ev-grid { display: grid; grid-template-columns: 1fr 440px; gap: 56px; margin-top: 28px; }
+  .paper-card { background: var(--bone); border-radius: 6px; padding: 38px 44px; box-shadow: 0 30px 60px -40px rgba(40,25,10,.5); border-left: 4px solid var(--oxblood); }
+  .paper-card h3 { font: 500 40px/1.12 var(--f-display); margin: 18px 0 12px; }
+  .paper-card .by { font: 500 13px/1.5 var(--f-mono); letter-spacing: .06em; color: var(--muted); }
+  .quotes { list-style: none; margin-top: 26px; display: grid; gap: 18px; }
+  .quotes q { display: block; font: italic 500 28px/1.25 var(--f-display); color: var(--ink); quotes: none; }
+  .quotes small { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--oxblood); }
+  .side-ev { display: grid; gap: 22px; align-content: start; }
+  .mini-ev { padding: 26px 28px; border: 1px solid var(--line); border-radius: 6px; background: rgba(241,235,221,.5); }
+  .mini-ev p { font-size: 18px; line-height: 1.5; margin: 14px 0 10px; color: var(--ink-2); }
+  .mini-ev small { font: 500 12px/1.4 var(--f-mono); color: var(--muted); }
+  .mini-ev.gap { border-style: dashed; border-color: rgba(150,61,53,.45); }
+  /* 05 audience extra */
+  .opp .aud { display: flex; flex-direction: column; gap: 8px; margin-top: 26px; font-size: 18px; color: var(--ink-2); }
+  .opp .aud b { color: var(--ink); }
+  /* 06 compare */
+  .scatter .good { display: grid; gap: 12px; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+  .scatter .good b { color: var(--ink); }
+  .scatter .good .conc { margin-top: 10px; font: italic 500 26px/1.25 var(--f-display); color: var(--oxblood); }
+  /* 07 field */
+  .field h2 { font-size: 66px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 34px; margin-top: 34px; align-items: start; }
+  .who-card .pin { height: 330px; border-radius: 8px; }
+  .who-card h4 { font: 500 28px/1.15 var(--f-display); margin: 18px 0 8px; }
+  .who-card p { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .learn { padding-top: 4px; }
+  .learn > p { font: 500 30px/1.25 var(--f-display); margin: 16px 0 18px; }
+  .learn > p b { color: var(--oxblood); font-weight: 600; }
+  .learn .bq { font: italic 500 24px/1.3 var(--f-display); border-left: 3px solid var(--gold); padding-left: 16px; color: var(--ink-2); }
+  .learn .bq small { display: block; margin-top: 8px; font: 500 11.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--muted); }
+  .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 26px; font: 500 13px/1 var(--f-mono); letter-spacing: .04em; }
+  .chain span { padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--bone); }
+  .chain span:last-child { background: var(--forest); color: var(--gold-2); border-color: var(--forest); }
+  .chain i { font-style: normal; color: var(--gold); }
+  /* 08 anatomy */
+  .anat-grid { display: grid; grid-template-columns: 470px 1fr; gap: 90px; align-items: center; height: 100%; }
+  .deel-fig { position: relative; height: 740px; }
+  .deel-fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 8px; display: block; }
+  .hp { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; padding: 0; font: 500 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .hp i { width: 16px; height: 16px; border-radius: 50%; background: var(--oxblood); box-shadow: 0 0 0 4px rgba(241,235,221,.9); flex: none; transition: transform .3s var(--ease); }
+  .hp span { background: rgba(241,235,221,.95); padding: 7px 11px; border-radius: 999px; color: var(--ink); transition: background .3s, color .3s; }
+  .hp.l { flex-direction: row-reverse; }
+  .hp:hover i, .hp.on i { transform: scale(1.35); }
+  .hp.on span { background: var(--forest); color: var(--gold-2); }
+  .anat h2 { font-size: 84px; margin: 18px 0 30px; }
+  .part-panel { border-top: 2px solid var(--oxblood); padding-top: 22px; max-width: 620px; min-height: 230px; }
+  .part-panel h4 { font: 500 52px/1 var(--f-display); }
+  .part-panel p { font-size: 22px; line-height: 1.5; color: var(--ink-2); margin: 16px 0 14px; }
+  .part-panel small { font: 500 12px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .part-panel small.unv { color: var(--oxblood); }
+  .anat .caveat { margin-top: 26px; font-size: 16px; color: var(--muted); max-width: 52ch; }
+  /* 09 intro */
+  .intro-grid { display: grid; grid-template-columns: 560px 1fr; gap: 60px; align-items: center; height: 100%; }
+  .intro h2 { font-size: 72px; }
+  .eq { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 34px 0 28px; }
+  .eq span { font: 500 15px/1 var(--f-mono); letter-spacing: .04em; padding: 11px 14px; border: 1px solid rgba(241,235,221,.25); border-radius: 6px; }
+  .eq i { font-style: normal; color: var(--gold); font: 500 26px/1 var(--f-display); }
+  .shot { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 90px -40px rgba(0,0,0,.7); border: 1px solid rgba(241,235,221,.15); }
+  .shot img { width: 100%; display: block; }
+  .shot .cap { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: var(--forest); color: var(--gold-2); font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  /* 10 journey */
+  .journey h2 { font-size: 66px; }
+  .journey .jr { list-style: none; margin-top: 36px; display: grid; gap: 10px; width: 760px; }
+  .journey .jr li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 15px 20px; background: rgba(241,235,221,.88); border-radius: 8px; font-size: 21px; }
+  .journey .jr b { font: italic 500 30px/1 var(--f-display); color: var(--oxblood); }
+  .journey .st { font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; padding: 7px 10px; border-radius: 6px; }
+  .journey .st.ok { background: var(--forest); color: var(--gold-2); }
+  .journey .st.dev { background: rgba(185,155,101,.3); color: #5e4a28; }
+  .journey .st.plan { border: 1px dashed var(--muted); color: var(--muted); }
+  .journey #zone-assemble { position: absolute; right: 60px; top: 150px; width: 640px; height: 640px; border: 0; }
+  .journey #zone-assemble::before { display: none; }
+  /* 13 roadmap */
+  .road { display: grid; grid-template-columns: 1.2fr 1fr .9fr; gap: 26px; }
+  .phase { border-top: 2px solid var(--gold); padding-top: 20px; }
+  .phase.far { border-top-style: dashed; opacity: .85; }
+  .phase .k { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+  .phase ul { list-style: none; margin-top: 18px; display: grid; gap: 14px; }
+  .phase li { font: 500 28px/1.2 var(--f-display); color: rgba(241,235,221,.92); padding-left: 22px; position: relative; }
+  .phase li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--oxblood); }
+  /* 14 finale */
+  .finale .closing { font: italic 500 46px/1.2 var(--f-display); color: rgba(241,235,221,.92); margin-bottom: 40px; }
+  .finale .wordmark { font-size: 240px; }
+  .finale .tag { font-size: 36px; }
+  /* appendix */
+  .refs { display: grid; gap: 14px; font-size: 18px; line-height: 1.45; color: var(--ink-2); padding-left: 24px; max-width: 1300px; }
+  .refs i { color: var(--ink); }
+
+  /* ---------- cover painting background ---------- */
+  .cover-art { isolation: isolate; color: var(--bone); background: #10201b; }
+  .cover-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .cover-bg .cb-blur { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(34px) saturate(1.15) brightness(.55); }
+  .cover-bg .cb-art { position: absolute; top: 0; right: 0; width: 50%; height: 100%; object-fit: cover; object-position: 50% 38%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+    animation: cb-drift 24s ease-in-out infinite alternate; }
+  @keyframes cb-drift { from { transform: scale(1.02); } to { transform: scale(1.07); } }
+  .cover-bg .cb-shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(16,32,27,.94) 0%, rgba(16,32,27,.82) 38%, rgba(16,32,27,.25) 62%, rgba(16,32,27,0) 80%),
+                linear-gradient(0deg, rgba(16,32,27,.55) 0%, rgba(16,32,27,0) 30%); }
+  .cover-art .label, .cover-art .hint { color: var(--gold-2); }
+  .cover-art .hint { background: rgba(16,32,27,.72); padding: 9px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .cover-art .wordmark { color: var(--bone); text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+  .cover-art .wordmark span { color: #d0685c; }
+  .cover-art .tag { color: var(--bone); }
+  .cover-art .sub { color: rgba(242,236,226,.75); }
+  .cover-art .chrome { color: rgba(242,236,226,.6); }
+  .cover-art .chrome b { color: var(--bone); }
+  @media (prefers-reduced-motion: reduce) { .cover-bg .cb-art { animation: none; } }
+
+  .bq-row { display: grid; grid-template-columns: 1fr 190px; gap: 22px; align-items: stretch; margin-bottom: 22px; }
+  .bq-row .bq { align-self: center; }
+  .bq-pic { height: 290px; border-radius: 18px; overflow: hidden; position: relative; }
+  .bq-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+
+  /* ---------- problem v4 ---------- */
+  .problem2 .p2-grid { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: center; height: 100%; }
+  .problem2 .display { font-size: 92px; line-height: 1.02; }
+  .p2-list { list-style: none; margin: 46px 0 0; padding: 0; display: grid; gap: 26px; }
+  .p2-list li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; border-top: 1px solid rgba(242,236,226,.14); padding-top: 20px; }
+  .p2-list .no { font: italic 500 34px/1 var(--f-display); color: var(--gold-2); font-variant-numeric: lining-nums; }
+  .p2-list h4 { font: 500 34px/1.1 var(--f-display); color: var(--bone); margin: 0; }
+  .p2-list p { margin: 6px 0 0; font-size: 19px; color: rgba(242,236,226,.62); }
+  .problem2 .verdict { margin-top: 40px; font: italic 500 28px/1.3 var(--f-display); color: rgba(242,236,226,.85); }
+  .problem2 .verdict b { color: var(--gold-2); font-style: normal; font-weight: 500; }
+  .p2-fig { margin: 0 10px 0 0; position: relative; }
+  .p2-fig > * { transform: rotate(2deg); }
+  .p2-fig img { display: block; width: 100%; height: 700px; object-fit: cover; object-position: 50% 30%; border-radius: 6px;
+    box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 0 0 10px #F1EBDD; }
+  .p2-fig figcaption { position: absolute; left: 0; bottom: -46px; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(242,236,226,.5); }
+  .p2-fig::before { content: ""; position: absolute; top: -18px; left: 18%; width: 120px; height: 34px; transform: rotate(-5deg); background: rgba(185,155,101,.55); z-index: 2; }
+
+  .finale a.wordmark { color: inherit; text-decoration: none; cursor: pointer; transition: opacity .2s; }
+  .finale a.wordmark:hover { opacity: .85; }
+  .finale .site-link { margin-top: 26px; font: 500 20px/1 var(--f-mono); letter-spacing: .06em; color: var(--gold-2); text-decoration: none;
+    padding: 12px 22px; border: 1px solid rgba(210,185,138,.45); border-radius: 999px; transition: background .2s; }
+  .finale .site-link:hover { background: rgba(210,185,138,.14); }
+  .finale .site-link i { font-style: normal; }
+  .future-steps b { font-variant-numeric: lining-nums tabular-nums; }
+
+  /* ---------- problem v5 ---------- */
+  .problem3 .p3-grid { display: grid; grid-template-columns: 1fr 600px; gap: 60px; align-items: center; height: 100%; }
+  .problem3 .display { font-size: 72px; line-height: 1.04; margin-top: 18px; }
+  .p3-tiers { list-style: none; margin: 40px 0 0; padding: 0; }
+  .p3-tiers li { display: grid; grid-template-columns: 170px 1fr auto; align-items: center; gap: 18px; padding: 18px 0; border-top: 1px solid rgba(242,236,226,.13); }
+  .p3-tiers li:last-child { border-bottom: 1px solid rgba(242,236,226,.13); }
+  .p3-tiers .chip { justify-self: start; font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--forest); background: var(--gold-2); padding: 8px 12px; border-radius: 999px; }
+  .p3-tiers b { font: 500 30px/1.15 var(--f-display); color: var(--bone); }
+  .p3-tiers small { font: 500 13px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(242,236,226,.5); font-variant-numeric: lining-nums; }
+  .problem3 .verdict { margin-top: 34px; font: italic 500 28px/1.3 var(--f-display); color: rgba(242,236,226,.85); max-width: 38ch; }
+  .problem3 .verdict b { color: var(--gold-2); font-style: normal; font-weight: 500; }
+  .p3-collage { position: relative; height: 760px; }
+  .p3-collage figure { margin: 0; position: absolute; }
+  .p3-collage img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 9px #F1EBDD; }
+  .p3-collage figcaption { position: absolute; bottom: -34px; left: 0; font: 500 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(242,236,226,.5); white-space: nowrap; }
+  .p3-a { top: 10px; right: 24px; width: 390px; height: 550px; }
+  .p3-a figcaption { left: auto; right: 0; }
+  .p3-a img { transform: rotate(3deg); object-position: 50% 25%; }
+  .p3-b { bottom: 40px; left: 0; width: 290px; height: 380px; z-index: 2; }
+  .p3-b img { transform: rotate(-4deg); object-position: 50% 40%; }
+  .p3-b figcaption { left: auto; right: 0; }
+  .p3-a::after { content: ""; position: absolute; top: -16px; left: 30%; width: 110px; height: 30px; transform: rotate(-4deg); background: rgba(185,155,101,.6); z-index: 2; }
+
+  /* ---------- evidence v3 ---------- */
+  .ev2 .display { font-size: 64px; margin-top: 14px; }
+  .ev2-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; margin-top: 44px; }
+  .ev2-card .tagx { align-self: flex-start; }
+  .ev2-card { background: var(--bone); border-radius: 22px; padding: 34px 38px; box-shadow: 0 24px 60px rgba(23,23,23,.08); border-left: 4px solid var(--gold); display: flex; flex-direction: column; gap: 22px; min-height: 560px; }
+  .ev2-card.main { border-left-color: var(--oxblood); }
+  .ev2-card h3 { font: 500 27px/1.22 var(--f-display); margin: 0; }
+  .ev2-people { display: flex; gap: 26px; flex-wrap: wrap; }
+  .ev2-people div { display: grid; grid-template-columns: 52px auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+  .ev2-people i { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: italic 500 20px/1 var(--f-display); color: var(--bone); background: var(--forest); }
+  .ev2-card.main .ev2-people i { background: var(--oxblood); }
+  .ev2-people b { font: 600 15px/1.2 var(--f-body, inherit); }
+  .ev2-people small { font: 500 11px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .ev2-card blockquote { margin: 4px 0 0; font: italic 500 38px/1.22 var(--f-display); color: var(--ink); border-left: 3px solid var(--oxblood); padding-left: 20px; }
+  .ev2-card blockquote small { font: 500 12px/1 var(--f-mono); color: var(--oxblood); font-style: normal; margin-left: 6px; }
+  .ev2-pic { height: 220px; border-radius: 16px; overflow: hidden; position: relative; }
+  .ev2-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ev2-link { margin: auto 0 0; font-size: 19px; color: var(--ink-2); }
+  .ev2-link span { font: 600 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--oxblood); margin-right: 12px; }
+  .ev2-card blockquote.sm { font-size: 24px; border-left-color: var(--gold); color: var(--ink-2); }
+  .cover-art .tag { font-size: 58px; margin-top: 40px; }
+  .ev2-grid:has(.solo) { grid-template-columns: 1fr; }
+  .ev2-card.solo { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; min-height: 500px; padding: 48px 56px; }
+  .ev2-card.solo .ev2-left, .ev2-card.solo .ev2-right { display: flex; flex-direction: column; gap: 26px; }
+  .ev2-card.solo h3 { font-size: 34px; }
+  .ev2-card.solo .ev2-link { margin-top: 10px; }
+  .ev2-card.solo blockquote { font-size: 46px; }
+  .ev2-card.solo blockquote.sm { font-size: 28px; }
+  .chip.dev { background: transparent; border: 1px dashed var(--oxblood); color: var(--oxblood); }
+  /* evidence + paper pages */
+  .ev2-grid:has(.ev2-papers) { grid-template-columns: 1fr 470px; gap: 48px; align-items: center; }
+  .ev2-grid:has(.ev2-papers) .ev2-card.solo { display: flex; flex-direction: column; gap: 22px; align-items: stretch; min-height: 0; padding: 40px 46px; }
+  .ev2-grid:has(.ev2-papers) .ev2-card.solo .ev2-left, .ev2-grid:has(.ev2-papers) .ev2-card.solo .ev2-right { gap: 20px; }
+  .ev2-grid:has(.ev2-papers) .ev2-card.solo h3 { font-size: 28px; }
+  .ev2-grid:has(.ev2-papers) .ev2-card.solo blockquote { font-size: 36px; }
+  .ev2-grid:has(.ev2-papers) .ev2-card.solo blockquote.sm { font-size: 23px; }
+  .ev2-grid:has(.ev2-papers) .ev2-card.solo .ev2-left .ev2-link { order: 9; }
+  .ev2-papers { position: relative; height: 590px; }
+  .ev2-papers figure { position: absolute; margin: 0; width: 330px; }
+  .ev2-papers img { display: block; width: 100%; border-radius: 3px; box-shadow: 0 26px 60px rgba(23,23,23,.22), 0 2px 6px rgba(23,23,23,.12); }
+  .ev2-papers .pp1 { top: 0; left: 0; transform: rotate(-5deg); }
+  .ev2-papers .pp2 { top: 70px; right: 0; transform: rotate(4deg); }
+  .ev2-papers .pp-cap { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font: 500 11px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .field-grid .who-card .pin { height: 470px; }
+  .field-grid .who-card .pin img { height: 100%; object-fit: cover; }
+  .acc .count { font-variant-numeric: lining-nums tabular-nums; line-height: .9; margin-bottom: 14px; }
+  .learn .bq-row { grid-template-columns: 1fr; margin: 18px 0 26px; }
+  .learn .bq-pic { height: 400px; }
+  .learn .bq-pic img { object-position: 50% 28%; }
+  .future-steps { gap: 48px; margin-top: 36px; }
+  .future-steps li { grid-template-columns: 110px 1fr; padding-top: 38px; }
+  .future-steps b { font-size: 84px; }
+  .future-steps h4 { font-size: 60px; line-height: 1.05; }
+  .future-steps p { font-size: 26px; margin-top: 14px; }
 </style>
 </head>
 <body data-mode="hero">
@@ -407,400 +733,128 @@
 
 <div id="stage">
 
-  <!-- 01 · COVER -->
-  <section class="slide clear cover" data-three="hero" data-cloth="#efe6d8" data-title="Нүүр">
-    <div id="zone-hero"></div>
-    <div class="label rv" style="--d:.1s">Эсгүүрийн вэб · Монгол хэлээр</div>
-    <h1 class="wordmark rv" style="--d:.2s">Uran<span>.</span></h1>
-    <p class="tag rv" style="--d:.35s">Зургаа оруул. Эсгүүрээ ав.</p>
-    <p class="sub rv" style="--d:.45s">Монгол эмэгтэй дээлээ өөрөө эсгэж оёдог болог.</p>
-    <div class="strip rv" style="--d:.6s">
-      <div class="pin"><img src="assets/img/p2.jpg" alt="Ногоон дээлтэй бүсгүй" /></div>
-      <div class="pin"><img src="assets/img/p18.jpg" alt="Цаасан эсгүүр" /></div>
-      <div class="pin"><img src="assets/img/p15.jpg" alt="Орчин үеийн дээл" /></div>
-      <div class="note">moodboard<br />дээл · эсгүүр · оёдол</div>
+  <!-- 01 · НЭЭЛТ -->
+  <section class="slide clear cover cover-art" data-three="none" data-cloth="#10201b" data-title="Нүүр">
+    <div class="cover-bg" aria-hidden="true">
+      <img class="cb-blur" src="assets/img/cover-painting.jpg" alt="" />
+      <img class="cb-art" src="assets/img/cover-painting.jpg" alt="" />
+      <div class="cb-shade"></div>
     </div>
-    <svg class="ulzii rv" style="--d:.7s;position:absolute;right:96px;top:96px;z-index:2"><use href="#ulzii" /></svg>
+    <div id="zone-hero"></div>
+    <div class="label rv" style="--d:.1s">Монгол хувцас урлах дижитал студи</div>
+    <h1 class="wordmark rv" style="--d:.2s">Uran<span>.</span></h1>
+    <p class="tag rv" style="--d:.35s;white-space:nowrap;max-width:none">Өвөөс урлахуй.</p>
+    <p class="sub rv" style="--d:.45s">Танин мэд · Суралц · Урла</p>
     <div class="hint rv" style="--d:.9s">дараах <i>→</i></div>
-    <aside class="notes">
-      <p>«Сайн байцгаана уу. Бид Uran-ыг танилцуулъя: зургаа оруулаад, өөрийн хэмжээгээр эсгүүрээ авдаг вэб.»</p>
-      <p class="src">Арын 3D цаасан эсгүүрүүд хулганаар хөдөлнө.</p>
-    </aside>
   </section>
 
   <!-- 02 · HOOK -->
-  <section class="slide bone" data-three="none" data-title="Асуудал">
-    <div class="hee-top"></div>
-    <div class="hook">
-      <div class="pin rv" style="--d:.1s"><img src="assets/img/p3.jpg" alt="Цэнхэр дээлтэй бүсгүй" style="object-position:50% 20%" /><span class="cap">бэлэн дээл · худалдаж авсан</span></div>
+  <section class="slide bone hook2" data-three="none" data-title="Асуулт">
+    <div class="hook2-grid">
+      <div class="pin photo rv" style="--d:.1s"><img src="assets/img/arvait/khalkh-ekhner.jpg" alt="Халх эхнэр хувцас, зүүсгэл, толгойн засал" style="object-position:50% 20%" /><span class="cap">Халх эхнэр хувцас · Дөрвөн Арвайт</span></div>
       <div>
-        <div class="label rv" style="--d:.2s">Асуудал</div>
-        <p class="display statement rv" style="--d:.3s;margin-top:22px;font-size:70px">Монгол эмэгтэй дээлээ <em>өөрөө эсгэж</em> чаддаггүй. Тиймээс <em>худалдаж</em> авдаг.</p>
-        <div class="ruler rv" style="--d:.45s"></div>
-        <div class="stat rv" style="--d:.55s">
-          <div class="num"><span data-count="400">400</span><sup>k ₮</sup></div>
-          <p>Захиалгат дээл дунджаар 400–600 мянган ₮ болж, 10–14 хоног хүлээнэ.</p>
-        </div>
-        <p class="mono rv" style="--d:.7s;margin-top:22px;font-size:12px;letter-spacing:.08em;color:var(--muted)">ЭХ СУРВАЛЖ: МОНГОЛ ТВ · 2026.07.06</p>
+        <p class="display q rv" style="--d:.25s">Бид дээлээ <em>өмсдөг.</em></p>
+        <p class="display q rv" style="--d:.45s">Харин хэрхэн <em>бүтдэгийг</em> нь хэр сайн мэдэх вэ?</p>
+        <p class="lede rv" style="--d:.7s;max-width:36ch;margin-top:40px">Зах, энгэр, нударга, хормой бүр өөрийн хэлбэр, хийц, утгатай. «Халх хувцасны уламжлалт урлал» Соёлын биет бус өвийн үндэсний бүртгэлд багтдаг.</p>
+        <p class="srcline rv" style="--d:.85s">Эх сурвалж: БСШУС сайдын 2019 оны А/759 тушаал (Алтанцэцэг, Болормаа 2025, х.76-д иш татсан)</p>
       </div>
     </div>
-    <aside class="notes">
-      <p>«Монгол эмэгтэй бүр дээлтэй. Гэхдээ ихэнх нь дээлээ өөрөө эсгэж чаддаггүй, тиймээс худалдаж авдаг. Захиалгаар хийлгэвэл дунджаар 400–600 мянган төгрөг болж, наадмын өмнө 10–14 хоног хүлээнэ.»</p>
-      <p class="src">Эх сурвалж: Монгол ТВ, «Зах, худалдааны төвүүдэд үндэсний дээл 250.000–800.000 төгрөгийн үнэтэй байна», 2026.07.06 (mongoltv.mn/post/176908). Анхааруулга: «ихэнх эмэгтэй худалдаж авдаг» гэдэг улсын хэмжээний тоо олдсонгүй. Instagram story-д санал асуулга хийж, өөрсдийн тоогоо гаргаарай (жишээ нь: «Дээлээ хаанаас авдаг вэ? Бэлнээр / Захиалгаар / Өөрөө оёдог»).</p>
-    </aside>
   </section>
 
-  <!-- 02b · ДЭЭЛ АВАХ 3 ЗАМ -->
-  <section class="slide ink why" data-three="none" data-title="Дээл авах 3 зам">
-    <div class="hee-top"></div>
-    <div class="label rv" style="--d:.1s">Өнөөдөр эмэгтэйчүүд дээлээ хаанаас авдаг вэ?</div>
-    <h2 class="display rv" style="--d:.2s;margin-top:18px">Дээл авах <em>3 зам</em>, гурвуулаа хэцүү</h2>
-    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
-      <div class="card" data-step="1">
-        <div class="img"><img src="assets/img/p75.jpg" alt="Бэлэн хувцас" /></div>
-        <div class="body">
-          <div class="k">01 · Бэлэн дээл</div>
-          <div class="big">200–400k ₮</div>
-          <div class="chips"><span class="chip">S · M · L</span><span class="chip">биед таардаггүй</span><span class="chip">бусадтай ижил</span></div>
-        </div>
+  <!-- 03 · АСУУДАЛ -->
+  <section class="slide ink problem problem3" data-three="none" data-title="Асуудал">
+    <div class="p3-grid">
+      <div class="p3-text">
+        <div class="label rv" style="--d:.1s">Бидний харсан асуудал</div>
+        <h2 class="display rv" style="--d:.2s">Эсгүүр заадаг газар бий.<br>Гэхдээ <em>тархай.</em></h2>
+        <ul class="p3-tiers">
+          <li data-step="1"><span class="chip">Их сургууль</span><b>СУИС · ШУТИС · СИТИ</b><small>4 жил</small></li>
+          <li data-step="2"><span class="chip">Коллеж</span><b>Оёмол бүтээгдэхүүний оёдолчин</b><small>мэргэжил</small></li>
+          <li data-step="3"><span class="chip">Хувийн курс</span><b>Танхим, Facebook хичээл</b><small>багштай</small></li>
+          <li data-step="4"><span class="chip">ЕБС</span><b>IX анги · дээл эсгэх сэдэв</b><small>913 сургууль</small></li>
+        </ul>
+        <p class="verdict" data-step="5">Бүгд <b>танхимд, багштай.</b> Өөрийн хэмжээсээр, гэртээ сурах Монгол хэрэгсэл бид олсонгүй.</p>
       </div>
-      <div class="card" data-step="2">
-        <div class="img"><img src="assets/img/p31.jpg" alt="Оёдлын цех" /></div>
-        <div class="body">
-          <div class="k">02 · Захиалгаар</div>
-          <div class="big">400–600k ₮</div>
-          <div class="chips"><span class="chip">10–14 хоног</span><span class="chip">торгон 800k+</span><span class="chip">наадмын ачаалал</span></div>
-        </div>
-      </div>
-      <div class="card" data-step="3" style="outline:2px solid #e8c46a;outline-offset:-2px">
-        <div class="img"><img src="assets/img/p25.jpg" alt="Эсгүүрээр оёж буй гар" /></div>
-        <div class="body">
-          <div class="k">03 · Өөрөө оёх</div>
-          <div class="big sm">Хямд, яг өөрийн биед</div>
-          <div class="chips"><span class="chip">гэхдээ эсгүүр мэдэхгүй</span><span class="chip todo">[даавууны үнэ] ₮</span></div>
-        </div>
+      <div class="p3-collage">
+        <figure class="p3-a rv" style="--d:.3s"><img src="assets/img/deel-pattern-sheet.jpg" alt="Гараар зурсан мөртэй дээлийн эсгүүр" /><figcaption>PatternLab · Pinterest</figcaption></figure>
+        <figure class="p3-b rv" style="--d:.5s"><img src="assets/img/deel-cutting-table.jpg" alt="Ширээн дээр эсгэж буй ногоон дээл" /><figcaption>NOMT Fashion Academy · Pinterest</figcaption></figure>
       </div>
     </div>
-    <p class="verdict" data-step="4">Өөрөө оёх нь хамгийн хямд, хамгийн таарамжтай зам. Саад нь ганцхан: <b>эсгүүр.</b></p>
-    <aside class="notes">
-      <p>(товших бүрт нэг нь гарна) «Өнөөдөр эмэгтэйчүүд дээлээ гурван замаар авдаг. Нэгд, бэлэн дээл: 200–400 мянган төгрөг, гэхдээ стандарт хэмжээтэй тул биед таардаггүй, бусадтай ижилхэн. Хоёрт, захиалгаар: дунджаар 400–600 мянга, торгон, хатгамалтай бол 800 мянгаас дээш, наадмын өмнө 10–14 хоног хүлээнэ. Гуравт, өөрөө оёх: хамгийн хямд, яг өөрийн биед таарна. Гэхдээ эсгүүр мэдэхгүйгээс гацдаг. Тэгэхээр саад нь ганцхан: эсгүүр.»</p>
-      <p class="src">Эх сурвалж: 01, 02 — Монгол ТВ, 2026.07.06 (Мишээл экспо: эмэгтэй дээл 250–400k; Бөмбөгөр: 200–400k; захиалга 400–600k, торгон/хатгамалтай 800k+, 10–14 хоногийн өмнө захиална). 03 — [Даавуу, утас, товчны үнийг дэлгүүрээс шалгаж бичээрэй].</p>
-    </aside>
   </section>
 
-  <!-- 03 · WHY -->
-  <section class="slide ink why" data-three="none" data-title="Яагаад">
-    <div class="label rv" style="--d:.1s">Эсгүүр олох 4 зам</div>
-    <h2 class="display rv" style="--d:.2s;margin-top:18px">Яагаад <em>эсгэж</em> чаддаггүй вэ?</h2>
-    <div class="cards">
-      <div class="card" data-step="1">
-        <div class="img"><img src="assets/img/p17.jpg" alt="Эсгүүр дээр ажиллаж буй оюутан" /></div>
-        <div class="body">
-          <div class="k">01 · Өөрөө сурах</div>
-          <div class="big">4 жил</div>
-          <div class="chips"><span class="chip">18–28 сая ₮</span><span class="chip">сургалтын төлбөр</span></div>
+  <!-- 04 · НОТОЛГОО -->
+  <section class="slide paper evidence ev2" data-three="none" data-title="Нотолгоо">
+    <div class="label rv" style="--d:.1s">Үнэхээр ийм асуудал байна уу?</div>
+    <h2 class="display rv" style="--d:.15s">Судлаачид ч <em>ингэж</em> хэлж байна</h2>
+    <div class="ev2-grid">
+      <article class="ev2-card main solo rv" style="--d:.25s">
+        <div class="ev2-left">
+          <span class="tagx dir">Монгол судалгаа · 2025</span>
+          <h3>«Монгол хувцасны уламжлалт ур хийцийн системчлэл ба мэдээллийн сан бүрдүүлэх асуудалд»</h3>
+          <div class="ev2-people">
+            <div><i>ЧА</i><b>Ч.Алтанцэцэг</b><small>СУИС</small></div>
+            <div><i>ПБ</i><b>П.Болормаа</b><small>ШУТИС · Дизайны тэнхим</small></div>
+          </div>
         </div>
-      </div>
-      <div class="card" data-step="2">
-        <div class="img"><img src="assets/img/p30.jpg" alt="Хар даавуун дээрх эсгүүрүүд" /></div>
-        <div class="body">
-          <div class="k">02 · Гадаад программ</div>
-          <div class="big sm">Монгол хувцас мэддэггүй</div>
-          <div class="chips"><span class="chip">CLO 3D</span><span class="chip">~$450/жил</span><span class="chip">англи хэл</span></div>
+        <div class="ev2-right">
+          <blockquote>«Дижитал кодчлол, технологийн картын нэгдсэн систем хөгжүүлэх» <small>х.84</small></blockquote>
+          <blockquote class="sm">Үндэсний хувцасны соёл «…уусах, устах аюулд өртөж байна» <small>х.75</small></blockquote>
         </div>
-      </div>
-      <div class="card" data-step="3">
-        <div class="img"><img src="assets/img/p79.jpg" alt="Бэлэн эсгүүрүүд" /></div>
-        <div class="body">
-          <div class="k">03 · Онлайн бэлэн эсгүүр</div>
-          <div class="big sm">Өөрийн биед таардаггүй</div>
-          <div class="chips"><span class="chip">S</span><span class="chip">M</span><span class="chip">L</span><span class="chip">стандарт хэмжээ</span></div>
-        </div>
-      </div>
-      <div class="card" data-step="4">
-        <div class="img"><img src="assets/img/p22.jpg" alt="Ганцаараа эсгүүр дээр ажиллаж буй хүн" /></div>
-        <div class="body">
-          <div class="k">04 · Онлайн сургалт</div>
-          <div class="big sm">Үзээд сурч чаддаггүй</div>
-          <div class="chips"><span class="chip">нэг суурь загвар</span><span class="chip">алдааг засах хүнгүй</span><span class="chip">гадаад хувцас</span></div>
-        </div>
+        <p class="ev2-link"><span>→ Uran</span>Тэр мэдлэгийг сурагчдад интерактив хүргэнэ.</p>
+      </article>
+      <div class="ev2-papers rv" style="--d:.45s">
+        <figure class="pp1"><img src="assets/img/paper-p74.jpg" alt="Өгүүллийн нүүр хуудас, х.74" /></figure>
+        <figure class="pp2"><img src="assets/img/paper-p80.jpg" alt="Өгүүллийн х.80: дээлийн эсгүүрийн дэлгэлт, мэдээллийн кодчлол" /></figure>
+        <span class="pp-cap">«Монголын соёл, урлаг судлал» 26(50) · х.74, х.80</span>
       </div>
     </div>
-    <p class="verdict" data-step="5">Өөрийн хэмжээнд, монгол загварт эсгүүр гаргах арга алга. <b>Uran яг үүнийг шийднэ.</b></p>
-    <aside class="notes">
-      <p>(товших бүрт нэг нь гарна) «Эсгүүр олох дөрвөн зам бий. Нэгд, өөрөө сурах: бүх төрлийн хувцасны эсгүүр гаргаж сурахад 4 жил суралцдаг, сургалтын төлбөр нь 18–28 сая ₮. Startup эхлүүлэх хүн тэгтлээ хүлээж, тэр мөнгийг гаргаж чадахгүй. Хоёрт, гадаад программ: Ourlette, CLO 3D зэрэг нь дээл, хантааз гэх мэт монгол хувцасны эсгүүрийг мэддэггүй, англи хэлтэй, үнэтэй. Гуравт, онлайн бэлэн эсгүүр: стандарт S/M/L хэмжээтэй тул оёод өмсөхөд өөрийн биед таардаггүй. Дөрөвт, онлайн сургалт: YouTube болон төлбөртэй онлайн сургалт олон бий, гэхдээ ихэнх нь нэг суурь загварыг стандарт хэмжээгээр л зааж өгдөг. Тэр эсгүүрийг өөрийн биеийн хэмжээнд тааруулах, өөр хувцас руу шилжүүлэх нь удаан дадлага шаарддаг, харин алдаагаа хэлж засуулах багш байдаггүй. Мөн ихэнх нь гадаад хэлтэй, гадаад хувцасны загвартай тул дээл, хантааз заадаггүй. Тиймээс үзсэн ч өөрөө эсгэж чаддаггүй. Тэгэхээр өөрийн хэмжээнд, монгол загварт эсгүүр гаргах арга алга. Uran яг үүнийг шийднэ.»</p>
-      <p class="src">Эх сурвалж: 01 — СУИС-ийн хувцас дизайны 4 жилийн бакалавр; оюутан, багштай хийсэн ярилцлага. 02 — CLO 3D хувь хүний багц ~$450/жил (clo3d.com). 03 — онлайн бэлэн эсгүүр стандарт хэмжээний хүснэгтээр зарагддаг. 04 — YouTube болон онлайн оёдлын сургалтуудыг үзэж судалсан (өөрсдийн ажигласан жишээгээ хэлэхэд бэлэн байгаарай).</p>
-    </aside>
   </section>
 
-  <!-- 04 · RESEARCH -->
-  <section class="slide paper" data-three="none" data-title="Судалгаа">
-    <div class="research">
-      <div class="collage">
-        <div class="pin a rv" style="--d:.1s"><img src="assets/img/research.jpg" alt="Оюутан ноутбук дээр 3D хувцасны эсгүүр үзүүлж байна" /><span class="cap">бодит зураг · СУИС</span></div>
-        <span class="tape t1 rv" style="--d:.3s"></span>
-        <div class="pin b rv" style="--d:.25s"><img src="assets/img/p25.jpg" alt="Эсгүүрийн хэсгүүдтэй гар" /></div>
-        <span class="tape t2 rv" style="--d:.4s"></span>
+
+  <!-- 06 · ОДОО БАЙГАА ШИЙДЭЛ -->
+
+  <!-- 07 · БОДИТ ХҮМҮҮСЭЭС -->
+  <section class="slide bone field" data-three="none" data-title="Бодит хүмүүсээс">
+    <div class="label rv" style="--d:.1s">Талбайн судалгаа</div>
+    <h2 class="display rv" style="--d:.2s;margin-top:16px">Бид мэдлэгийн <em>эзэдтэй</em> нь уулзсан</h2>
+    <div class="field-grid">
+      <div class="who-card rv" style="--d:.3s">
+        <div class="pin"><img src="assets/img/research.jpg" alt="СУИС-ийн оюутан ноутбук дээр 3D хувцасны эсгүүр үзүүлж байна" /><span class="cap">бодит зураг · СУИС</span></div>
+        <h4>СУИС · багш Болорсувд, оюутнууд</h4>
       </div>
-      <div>
-        <div class="label rv" style="--d:.2s">Судалгаа · Ярилцлага</div>
-        <h2 class="display rv" style="--d:.3s">Бид СУИС-ийн <em>оёдлын оюутнууд</em>, багштай уулзсан</h2>
-        <p class="lede rv" style="--d:.4s">Таамгаар биш — хүмүүстэй нь уулзаж, ярилцсан.</p>
-        <div class="person rv" style="--d:.55s">
-          <div class="av">Б</div>
-          <div><small>Багш · СУИС, оёдлын чиглэл</small><strong>Болорсувд</strong></div>
+      <div class="who-card rv" style="--d:.45s">
+        <div class="pin"><img src="assets/img/arvait/queen-seated.jpg" alt="Дөрвөн Арвайт: уламжлалт хатан хувцастай сууж буй бүсгүй" style="object-position:50% 6%" /><span class="cap">Дөрвөн Арвайт · instagram</span></div>
+        <h4>Дөрвөн Арвайт · Монгол хувцасны брэнд</h4>
+      </div>
+      <div class="learn rv" style="--d:.6s">
+        <span class="tagx exp">Бидний сурсан</span>
+        <div class="bq-row">
+          <div class="pin bq-pic"><img src="assets/img/deel-editorial.jpg" alt="Ногоон торгон дээл, мөнгөлөг бүстэй бүсгүй" /><span class="cap">дээл · Pinterest</span></div>
         </div>
+        <div class="chain"><span>Мэргэжилтний мэдлэг</span><i>→</i><span>Бүтэцтэй мэдээлэл</span><i>→</i><span>Интерактив сургалт</span><i>→</i><span>Урлах</span></div>
       </div>
     </div>
-    <aside class="notes">
-      <p>«Бид таамгаар биш, хүмүүстэй нь уулзаж ярилцсан. Соёл урлагийн их сургуулийн оёдлын оюутнууд болон багш Болорсувдтай уулзсан.»</p>
-      <p class="src">Багш: Болорсувд (СУИС, оёдлын чиглэл). Зүүн талын том зураг бол таны өөрсдийн авсан бодит зураг.</p>
-    </aside>
   </section>
 
-  <!-- 04b · ДЭЭЛ · СОЁЛ -->
-  <section class="slide bone" data-three="none" data-title="Дээл · соёл">
-    <div class="hee-top"></div>
-    <svg class="ugalz tr"><use href="#ugalz" /></svg>
-    <div class="deel">
-      <div class="figure rv" style="--d:.1s">
-        <div class="pin"><img src="assets/img/deel-editorial.jpg" alt="Ногоон торгон дээлтэй бүсгүй" /></div>
-        <div class="tagp" style="left:47%;top:28%"><i></i><span>Зах</span></div>
-        <div class="tagp l" style="right:72%;top:37%"><i></i><span>Энгэр</span></div>
-        <div class="tagp" style="left:86%;top:48%"><i></i><span>Ханцуй</span></div>
-        <div class="tagp" style="left:82%;top:66%"><i></i><span>Нудрага</span></div>
-        <div class="tagp" style="left:58%;top:61%"><i></i><span>Бүс</span></div>
-        <div class="tagp" style="left:56%;top:90%"><i></i><span>Хормой</span></div>
-      </div>
-      <div>
-        <div class="label rv" style="--d:.2s">Монгол дээл · соёл</div>
-        <h2 class="display rv" style="--d:.3s">Дээл бол <em>эсгүүрийн</em> урлаг</h2>
-        <p class="lede rv" style="--d:.4s;max-width:34ch">Зах, энгэр, нудрага, хормой: хэсэг бүр өөрийн хэмжээ, утгатай. Гадаад программ үүнийг мэддэггүй.</p>
-        <div class="parts rv" style="--d:.55s">
-          <div class="part"><b>Энгэр</b><small>Ташуу задгай, товчоор хаагдана</small></div>
-          <div class="part"><b>Нудрага</b><small>Ханцуйн үзүүр, гарыг хамгаална</small></div>
-          <div class="part"><b>Хээ угалз</b><small>Өлзий, алхан хээ, хамар угалз</small></div>
-        </div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>«Бидний гол хувцас бол монгол дээл. Дээл бол зүгээр нэг хувцас биш, эсгүүрийн урлаг. Зах, энгэр, ханцуй, нудрага, бүс, хормой: хэсэг бүр өөрийн хэмжээ, утгатай. Гадаадын программууд үүнийг мэддэггүй. Тийм учраас бид дээлийг илүү гүнзгий судлахаар явсан.»</p>
-      <p class="src">Хэсгүүдийн нэрийг (зах, энгэр, нудрага...) багштайгаа нэг шалгаарай. Хээний нэрс: өлзий хээ, алхан хээ, хамар угалз.</p>
-    </aside>
-  </section>
 
-  <!-- 04c · ӨВӨР МОНГОЛ -->
-  <section class="slide paper" data-three="none" data-title="Өвөр Монгол">
-    <div class="hee-top"></div>
-    <div class="trip">
-      <div>
-        <div class="label rv" style="--d:.1s">Талбайн судалгаа · Өвөр Монгол, <span class="todo">[хот]</span></div>
-        <h2 class="display rv" style="--d:.2s">Бид дээлний <em>эх нутагт</em> очиж, хүмүүстэй нь уулзсан</h2>
-        <p class="lede rv" style="--d:.3s;max-width:34ch">Дээл оёдог цех, брэнд, багштай биечлэн уулзаж, эсгүүрээ хэрхэн гаргадгийг нүдээр харсан.</p>
-        <div class="people">
-          <div class="person rv" style="--d:.45s"><div class="av">Б</div><div><small>Багш · <span class="todo">[сургууль / цех]</span></small><strong class="todo">[Багшийн нэр]</strong></div></div>
-          <div class="person rv" style="--d:.55s"><div class="av">Д</div><div><small>Брэнд · Дөрвөн Арвайт</small><strong class="todo">[Уулзсан хүний нэр]</strong></div></div>
-          <div class="person rv" style="--d:.65s"><div class="av">+</div><div><small>Бусад</small><strong class="todo">[Оёдолчин, оюутан...]</strong></div></div>
-        </div>
-      </div>
-      <div class="photos">
-        <div class="slot rv" style="--d:.2s"><img src="assets/img/trip/1.jpg" alt="Өвөр Монголд очсон газар" onerror="this.remove()" /><div class="ph">Газрын зураг<small>assets/img/trip/1.jpg</small></div></div>
-        <div class="slot rv" style="--d:.35s"><img src="assets/img/trip/2.jpg" alt="Уулзсан хүмүүс" onerror="this.remove()" /><div class="ph">Уулзалт<small>assets/img/trip/2.jpg</small></div></div>
-        <div class="slot rv" style="--d:.5s"><img src="assets/img/trip/3.jpg" alt="Цех, эсгүүр" onerror="this.remove()" /><div class="ph">Цех · эсгүүр<small>assets/img/trip/3.jpg</small></div></div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>«Бид таамгаар биш, хүмүүстэй нь уулзахаар Өвөр Монголын [хот]-д очсон. Тэнд [багшийн нэр] багш, Дөрвөн Арвайт брэндийн [нэр], мөн [бусад]-тай уулзаж, дээлийн эсгүүрийг хэрхэн гаргадгийг нүдээр харсан.»</p>
-      <p class="src">Бөглөх: хотын нэр, огноо, уулзсан хүмүүсийн нэр, үүрэг. Зургуудаа assets/img/trip/1.jpg, 2.jpg, 3.jpg нэрээр хийвэл автоматаар гарна.</p>
-    </aside>
-  </section>
+  <!-- 10 · ЯАЖ АЖИЛЛАХ ВЭ -->
 
-  <!-- 04d · ДӨРВӨН АРВАЙТ -->
-  <section class="slide ink" data-three="none" data-title="Дөрвөн Арвайт">
-    <div class="hee-top"></div>
-    <div class="arvait">
-      <div class="ig rv" style="--d:.1s">
-        <div class="slot"><img src="assets/img/arvait/1.jpg" alt="Дөрвөн Арвайт дээл 1" onerror="this.remove()" /><div class="ph">Instagram 01<small>arvait/1.jpg</small></div></div>
-        <div class="slot"><img src="assets/img/arvait/2.jpg" alt="Дөрвөн Арвайт дээл 2" onerror="this.remove()" /><div class="ph">Instagram 02<small>arvait/2.jpg</small></div></div>
-        <div class="slot"><img src="assets/img/arvait/3.jpg" alt="Дөрвөн Арвайт дээл 3" onerror="this.remove()" /><div class="ph">Instagram 03<small>arvait/3.jpg</small></div></div>
-        <div class="slot"><img src="assets/img/arvait/4.jpg" alt="Дөрвөн Арвайт дээл 4" onerror="this.remove()" /><div class="ph">Instagram 04<small>arvait/4.jpg</small></div></div>
-      </div>
-      <div>
-        <div class="handle rv" style="--d:.15s"><div class="ring"><b>Д</b></div><span class="todo">@[instagram хаяг]</span></div>
-        <div class="label rv" style="--d:.2s">Брэнд · Дөрвөн Арвайт</div>
-        <h2 class="display rv" style="--d:.3s">Дээлийг <em>орчин цагт</em> өмсгөж буй брэнд</h2>
-        <div class="facts">
-          <div class="fact" data-step="1"><svg class="ulzii sm"><use href="#ulzii" /></svg><div><b>Хэн бэ?</b><p class="todo">[Брэнд хэзээ, хаана үүссэн, юу хийдэг]</p></div></div>
-          <div class="fact" data-step="2"><svg class="ulzii sm"><use href="#ulzii" /></svg><div><b>Дээлийн онцлог</b><p class="todo">[Даавуу, хээ, эсгүүрийн онцлог]</p></div></div>
-          <div class="fact" data-step="3"><svg class="ulzii sm"><use href="#ulzii" /></svg><div><b>Бидэнд сурсан зүйл</b><p class="todo">[Эсгүүрээ хэрхэн гаргадаг, юунд хэцүүддэг]</p></div></div>
-        </div>
-      </div>
-      <div class="reel rv" style="--d:.4s">
-        <div class="slot"><video src="assets/video/arvait-reel.mp4" muted loop autoplay playsinline onerror="this.remove()"></video><div class="ph">Reel<small>assets/video/arvait-reel.mp4</small></div></div>
-        <div class="stats"><div class="k">Reel · Instagram</div><p class="todo">[Reel юуны тухай · үзэлтийн тоо]</p></div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>(товших бүрт нэг баримт гарна) «Бидний уулзсан брэндүүдийн нэг бол Дөрвөн Арвайт. Тэд [брэндийн тухай]. Тэдний дээлийн онцлог нь [онцлог]. Тэдний reel [reel-ийн агуулга]. Бид тэднээс [сурсан зүйл]-ийг мэдэж авсан.»</p>
-      <p class="src">Зураг: Instagram-аас 4 зураг аваад assets/img/arvait/1.jpg–4.jpg нэрээр хадгална. Reel: assets/video/arvait-reel.mp4. Брэндээс зураг ашиглах зөвшөөрөл аваад, эх сурвалжаа (Instagram хаяг) заавал бичээрэй.</p>
-    </aside>
-  </section>
+  <!-- 11 · БОЛОВСРОЛД -->
 
-  <!-- 04e · БАГШ -->
-  <section class="slide bone" data-three="none" data-title="Багш">
-    <div class="hee-top"></div>
-    <svg class="ugalz" style="right:70px;bottom:60px"><use href="#ugalz" /></svg>
-    <div class="teacher">
-      <div class="slot rv" style="--d:.1s"><img src="assets/img/trip/teacher.jpg" alt="Багш" onerror="this.remove()" /><div class="ph">Багшийн зураг<small>assets/img/trip/teacher.jpg</small></div></div>
-      <div>
-        <div class="label rv" style="--d:.2s">Мэргэжилтний үг · Өвөр Монгол</div>
-        <q class="rv todo" style="--d:.3s">[Багшийн хэлсэн үг: дээлийн эсгүүрийн тухай]</q>
-        <div class="person rv" style="--d:.45s"><div class="av">Б</div><div><small>Багш · <span class="todo">[сургууль / цех]</span></small><strong class="todo">[Багшийн нэр]</strong></div></div>
-        <div class="chips rv" style="--d:.55s"><span class="chip">дээлийн эсгүүр</span><span class="chip todo">[туршлага] жил</span><span class="chip">хээ угалз</span></div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>«[Багшийн нэр] багш бидэнд: “[хэлсэн үг]” гэж хэлсэн. Энэ нь Uran яагаад дээлээс эхлэх ёстойг харуулж байна.»</p>
-      <p class="src">Бөглөх: багшийн нэр, хаана заадаг, хэдэн жил ажилласан, яг хэлсэн үг.</p>
-    </aside>
-  </section>
+  <!-- 12 · АХИЦ -->
 
-  <!-- 05 · QUOTES -->
-  <section class="slide bone quotes" data-three="none" data-title="Хэрэглэгч">
-    <div class="label rv" style="--d:.1s">Хэрэглэгчийн дуу хоолой</div>
-    <h2 class="display rv" style="--d:.2s;margin-top:18px">Тэд бидэнд <em>юу гэж</em> хэлсэн бэ?</h2>
-    <div class="board">
-      <div class="qcard" data-step="1">
-        <div class="img"><img src="assets/img/p73.jpg" alt="Moodboard-оо наан ажиллаж буй оюутан" /></div>
-        <div class="body"><div class="who"><b>1</b>Оюутан</div><q>Олон загварыг эсгэж, хэр их материал орохыг хурдан туршмаар байна. Гэхдээ тэр бүрийг гараар зурах хэцүү.</q></div>
-      </div>
-      <div class="qcard" data-step="2">
-        <div class="img"><img src="assets/img/p31.jpg" alt="Хувцасны цех" /></div>
-        <div class="body"><div class="who"><b>2</b>Startup эхлүүлэгч</div><q>Өөрийн startup эхлүүлмээр байна. Гэхдээ эсгүүрчин олдохгүй.</q></div>
-      </div>
-      <div class="qcard" data-step="3">
-        <div class="img"><img src="assets/img/p6.jpg" alt="Ногоон дээлтэй бүсгүй" style="object-position:50% 20%" /></div>
-        <div class="body"><div class="who"><b>3</b>Оёх сонирхолтой охид</div><q>Хүссэн хувцсаа оёж өмсмөөр байна. Гэхдээ эсгүүр дээр гацдаг, бэлэн эсгүүр нь биед таардаггүй.</q></div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>(товших бүрт нэг нь гарна) «Оюутнууд олон загварыг олон удаа эсгэж, хэр их материал орохыг хурдан туршмаар байдаг ч тэр бүрийг гараар зурах хэцүү гэсэн. Хувцасны startup эхлүүлэх гэж буй хүмүүс эсгүүрчин олдохгүй байна гэсэн. Оёх сонирхолтой охид хүссэн хувцсаа оёж өмсмөөр байвч эсгүүр дээр ирээд гацчихдаг, эсвэл бэлэн эсгүүр нь өөрийн биед таардаггүй.»</p>
-      <p class="src">Оюутнуудын яг хэлсэн үг байвал энд нэмээрэй.</p>
-    </aside>
-  </section>
-
-  <!-- 06 · SOLUTION (3D assemble) -->
-  <section class="slide clear solution" data-three="assemble" data-cloth="#ece2d2" data-title="Шийдэл">
-    <div class="head rv" style="--d:.1s">
-      <h2 class="display">Uran</h2>
-      <p>зургаа оруул, эсгүүрээ ав</p>
-    </div>
-    <div class="flow">
-      <div class="col" data-step="1">
-        <div class="lbl"><b>01</b> · Зургаа оруул</div>
-        <div class="pin"><img src="assets/img/p59.jpg" alt="Хантаазны зураг" /><span class="cap">хантааз.jpg</span></div>
-      </div>
-      <div class="arrow" data-step="2">→</div>
-      <div class="col" data-step="2">
-        <div class="lbl"><b>02</b> · Хэмжээгээ оруул</div>
-        <div class="measure">
-          <div class="u">миний хэмжээ · см</div>
-          <div class="row"><span>Цээж</span><div class="bar"><i style="--w:88%"></i></div><span>88 см</span></div>
-          <div class="row"><span>Бэлхүүс</span><div class="bar"><i style="--w:70%"></i></div><span>70 см</span></div>
-          <div class="row"><span>Ташаа</span><div class="bar"><i style="--w:94%"></i></div><span>94 см</span></div>
-          <div class="row"><span>Урт</span><div class="bar"><i style="--w:40%"></i></div><span>40 см</span></div>
-        </div>
-      </div>
-      <div class="arrow" data-step="3">→</div>
-      <div class="col" data-step="3">
-        <div class="lbl"><b>03</b> · Эсгүүр бэлэн</div>
-        <div id="zone-assemble"></div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>(товших бүрт нэг алхам гарна) «Uran яаж ажилладаг вэ? Хүссэн хувцасныхаа зургийг оруулна. Өөрийн хэмжээгээ оруулна. Тэгээд яг таны биед таарсан эсгүүр гарна. Эсгүүрчин хайх, программ сурах шаардлагагүй.»</p>
-      <p class="src">3-р алхам дээр 3D цаасан эсгүүрүүд нисэж ирээд байрлана. Боломжтой бол Uran дээр гарсан бодит эсгүүрийн screenshot-оор нэмж болно. Хэмжээний нэр (цээж, бэлхүүс...) Uran дээрхтэй таарч байгаа эсэхийг шалгаарай.</p>
-    </aside>
-  </section>
-
-  <!-- 07 · STUDENTS -->
-  <section class="slide paper" data-three="none" data-title="Оюутанд">
-    <div class="persona">
-      <div>
-        <div class="label rv" style="--d:.1s">Хэрэглэгч 01 · Оюутанд</div>
-        <h2 class="display rv" style="--d:.2s">Загвар бүр <em>эсгүүр</em> болж хувирахыг харж сурна</h2>
-        <p class="lede rv" style="--d:.3s">Зурсан загвараа оруулаад, түүнээс ямар эсгүүр гарч байгааг шууд харна.</p>
-        <div class="chips rv" style="--d:.4s"><span class="chip">загвар → эсгүүр</span><span class="chip">давтаж сурах</span><span class="chip">материал тооцох</span></div>
-      </div>
-      <div class="pair">
-        <div class="pin tilt-l rv" style="--d:.3s"><img src="assets/img/p44.jpg" alt="Загварын зураг" /><span class="cap">загвар</span></div>
-        <div class="arrow rv" style="--d:.45s">→</div>
-        <div class="pin tilt-r rv" style="--d:.55s"><img src="assets/img/p26.jpg" alt="Эсгүүрийн хэсгүүд" /><span class="cap">uran эсгүүр</span></div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>«Оюутан өөрийн зурсан загвараа оруулаад, түүнээс ямар эсгүүр гарч байгааг шууд харна. Давтаад байхад эсгүүр хэрхэн бүтдэгийг ойлгож сурна.»</p>
-      <p class="src">Шалгах: Энэ слайд Uran-ий бодит боломжтой таарч байгаа эсэхийг шалгаарай. Бодит screenshot оруулж болно.</p>
-    </aside>
-  </section>
-
-  <!-- 08 · STARTUP -->
-  <section class="slide ink" data-three="none" data-title="Startup-д">
-    <div class="startup">
-      <div>
-        <div class="label rv" style="--d:.1s">Хэрэглэгч 02 · Startup-д</div>
-        <h2 class="display rv" style="--d:.2s">Олон эсгүүрчин биш. <em>Нэг Uran.</em></h2>
-        <div class="designs">
-          <div class="pin rv" style="--d:.3s"><img src="assets/img/p7.jpg" alt="Загвар 1" /><span class="cap">A</span></div>
-          <div class="pin rv" style="--d:.4s"><img src="assets/img/p12.jpg" alt="Загвар 2" /><span class="cap">B</span></div>
-          <div class="pin rv" style="--d:.5s"><img src="assets/img/p1.jpg" alt="Загвар 3" /><span class="cap">C</span></div>
-        </div>
-      </div>
-      <div class="matrix" data-step="1">
-        <div class="top"><span>миний загварууд × размер</span><span>uran</span></div>
-        <div class="grid" id="matrix"></div>
-      </div>
-    </div>
-    <div class="sticker" data-step="2">эсгүүрчин хүлээхгүй!</div>
-    <aside class="notes">
-      <p>«Хувцасны startup-д хамгийн том зардал, саад нь эсгүүрчин. Загвар бүрт эсгүүрчин хөлсөлж, сар бүр цалин өгч, хүлээх хэрэгтэй болдог. Uran дээр бүх загвараа оруулаад, бүх размерийн эсгүүрийг нэг дор гаргана. Олон хүний цалингийн оронд нэг хэрэгсэл.»</p>
-      <p class="src">Солих: Uran-ийн бодит screenshot.</p>
-    </aside>
-  </section>
-
-  <!-- 09 · HOBBYIST -->
-  <section class="slide bone" data-three="none" data-title="Оёх сонирхолтой хүнд">
-    <div class="persona">
-      <div>
-        <div class="label rv" style="--d:.1s">Хэрэглэгч 03 · Оёх сонирхолтой хүнд</div>
-        <h2 class="display rv" style="--d:.2s">Таалагдсан хувцасныхаа зургийг оруул. <em>Яг өөрийн хэмжээгээр.</em></h2>
-        <div class="sticker rv" style="--d:.5s">миний өөрийн бэрхшээл байсан</div>
-      </div>
-      <div class="pair">
-        <div class="pin tilt-l rv" style="--d:.3s"><img src="assets/img/p3.jpg" alt="Цэнхэр дээлтэй бүсгүй" /><span class="cap">таалагдсан зураг</span></div>
-        <div class="arrow rv" style="--d:.45s">→</div>
-        <div class="pin tilt-r rv" style="--d:.55s"><img src="assets/img/p18.jpg" alt="Эсгүүр" />
-          <div class="mini-measure"><span>цээж</span><span>88</span><span>бэлхүүс</span><span>70</span><span>ташаа</span><span>94</span></div>
-        </div>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>«Энэ миний өөрийн бэрхшээл байсан. Одоо таалагдсан хувцасныхаа зургийг оруулаад, өөрийн хэмжээгээр эсгүүр гаргаад, өөрөө оёход л болно. Оёх сонирхолтой хэн ч хийж чадна.»</p>
-      <p class="src">Солих: Таны хийлгэхийг хүссэн хувцасны зураг + Uran дээр гарсан эсгүүр.</p>
-    </aside>
-  </section>
-
-  <!-- 11 · PROGRESS -->
+  <!-- 13 · ЦААШИД -->
+  <!-- АХИЦ (GitHub хувилбараас) -->
   <section class="slide bone progress" data-three="none" data-title="Ахиц">
     <div class="label rv" style="--d:.1s">Энэ долоо хоногт · Ахиц</div>
     <h2 class="display rv" style="--d:.2s">Бид Uran-аа <em>танилцуулж</em>, хөгжүүлэв</h2>
     <div class="acc" id="acc">
       <div class="pn ink-pn open" data-acc="0">
-        <div class="rail"><span>01 · Instagram</span><b>Уранзул</b></div>
+        <div class="rail"><span>01 · Instagram · Судалгаа</span><b>Уранзул</b></div>
         <div class="content">
-          <div class="k">01 · Instagram</div>
+          <div class="k">01 · Instagram · Судалгаа</div>
           <div class="who"><i>У</i>Уранзул</div>
-          <div class="meta">2 пост · 1 reel нийтэлсэн</div>
+          <div class="meta">2 пост · 1 reel нийтэлсэн · судалгаа хийсэн</div>
           <div class="count"><span id="views">0</span><small>+</small></div>
           <div class="views"><i></i>Үзэлт · одоо ч өссөөр</div>
         </div>
@@ -812,73 +866,62 @@
           <div class="k">02 · Монгол эсгүүр</div>
           <div class="who"><i>С</i><i>А</i>Солуун, Амарсайхан</div>
           <h4>Монгол эмэгтэй дээл</h4>
-          <p>Монгол эмэгтэй дээлний эсгүүр дээр ажиллаж, зурагнаас хувцсыг алдаагүй эсгэх, биеийн хэмжээг зөв авах шийдлийг судалж байна.</p>
+          <p>Монгол эмэгтэй дээлний эсгүүр дээр ажиллаж, зураг дээрээс хувцсыг зөв эсгэх, биеийн хэмжээг зөв авах шийдлийг судалж байна.</p>
         </div>
       </div>
       <div class="pn" data-acc="2">
         <img src="assets/img/p76.jpg" alt="Landing page-ийн moodboard" />
-        <div class="rail"><span>03 · Landing page</span><b>Номин-Эрдэнэ</b></div>
+        <div class="rail"><span>03 · Landing page</span><b>Номин-Эрдэнэ · Уранзул</b></div>
         <div class="content over">
           <div class="k">03 · Landing page</div>
-          <div class="who"><i>Н</i>Номин-Эрдэнэ</div>
+          <div class="who"><i>Н</i><i>У</i>Номин-Эрдэнэ, Уранзул</div>
           <h4>Uran-ы танилцуулга вэб</h4>
           <p>Uran гэж юу вэ, хэрхэн ажилладгийг нэг хуудсанд тайлбарласан landing page хийсэн.</p>
         </div>
       </div>
     </div>
-    <aside class="notes">
-      <p>(товших бүрт дараагийн хэсэг нээгдэнэ) «Энэ долоо хоногт бид ажлаа хуваан хийсэн. Уранзул Instagram хариуцаж, хоёр пост, нэг reel нийтэлсэн. Reel маань 2 мянга гаруй үзэлт авч, одоо ч өссөөр байна. Солуун, Амарсайхан хоёр Монгол эмэгтэй дээлний эсгүүр дээр ажиллаж, зурагнаас хувцсыг зөв эсгэх, биеийн хэмжээг зөв авах шийдлийг судалж байна. Номин-Эрдэнэ Uran-ы landing page-ийг хийсэн.»</p>
-      <p class="src">03-ын зургийг landing page-ийн бодит screenshot-аар солиорой (assets/img дотор хийгээд src-ийг нь солино).</p>
-    </aside>
   </section>
 
-  <!-- 12 · PLAN -->
-  <section class="slide ink" data-three="none" data-title="Төлөвлөгөө">
-    <div class="plan">
-      <div class="label rv" style="--d:.1s">Ирэх долоо хоногт</div>
-      <h2 class="display rv" style="--d:.2s">Дараагийн <em>3 алхам</em></h2>
-      <div class="nx">
-        <div class="nx-card" data-step="1">
-          <div class="ph"><img src="assets/img/p26.jpg" alt="Шалан дээр дэлгэсэн эсгүүрийн хэсгүүд" /><span class="no">01</span></div>
-          <h4>Алдаагүй эсгүүр</h4><small>ямар ч зурагнаас</small>
-        </div>
-        <div class="nx-card" data-step="2">
-          <div class="ph"><img src="assets/img/p23.jpg" alt="Манекен дээр тааруулж буй мэргэжилтэн" style="object-position:50% 35%" /><span class="no">02</span></div>
-          <h4>Дахин туршуулах</h4><small>хэрэглэгч · мэргэжилтэн</small>
-        </div>
-        <div class="nx-card" data-step="3">
-          <div class="ph"><img src="assets/img/p25.jpg" alt="Эсгүүрийн хэсгүүдийг оёж буй гар" /><span class="no">03</span></div>
-          <h4>Оёх дараалал</h4><small>алхам алхмаар</small>
-        </div>
+  <section class="slide ink future" data-three="none" data-title="Цаашид">
+    <div class="future-grid">
+      <div class="future-text">
+        <div class="label rv" style="--d:.1s">Цаашдын төлөвлөгөө</div>
+        <ol class="future-steps">
+          <li class="rv" style="--d:.35s"><b>01</b><div><h4>Нарийн, зөв эсгүүр</h4><p>Дээл бүрийн эсгүүрийг хэмжээгээр нь яг таг гаргана.</p></div></li>
+          <li class="rv" style="--d:.5s"><b>02</b><div><h4>Дөрвөн Арвайттай хамтарна</h4><p>Урлаачдын мэдлэгээр эсгүүрээ шалгана.</p></div></li>
+        </ol>
+      </div>
+      <div class="future-pics">
+        <div class="pin tall rv" style="--d:.3s"><img src="assets/img/arvait/khalkh-ekhner.jpg" alt="Дөрвөн Арвайтын Халх эхнэр дээл" /></div>
+        <div class="pin rv" style="--d:.45s"><img src="assets/img/arvait/blue-deel.jpg" alt="Дөрвөн Арвайтын хөх торгон эрэгтэй дээл" /></div>
+        <div class="pin rv" style="--d:.6s"><img src="assets/img/arvait/detail-cuff-belt.jpg" alt="Дөрвөн Арвайтын дээлийн нударга, бүс" /></div>
+        <span class="future-cap rv" style="--d:.7s">Дөрвөн Арвайт · @durvun_arvait_brand</span>
       </div>
     </div>
-    <aside class="notes">
-      <p>«Ирэх долоо хоногт гурван зүйл хийнэ. Нэгд, ямар нэгэн хувцасны зураг оруулахад тухайн хувцасны эсгүүр алдаагүй гарахад анхаарна. Хоёрт, хэрэглэгч болон мэргэжлийн хүнээр дахин нэг удаа туршуулж, санал авна. Гуравт, эсгэж гаргасан эсгүүрээ хэрхэн оёхыг харуулсан оёх дараалал нэмнэ.»</p>
-    </aside>
   </section>
 
-  <!-- 13 · FINALE -->
-  <section class="slide clear finale" data-three="finale" data-cloth="#1f3f86" data-title="Баярлалаа">
-    <div class="wordmark rv" style="--d:.1s">Uran<span>.</span></div>
-    <p class="tag rv" style="--d:.3s">Зургаа оруул. Эсгүүр чинь бэлэн.</p>
-    <p class="thanks rv" style="--d:.5s">Баярлалаа</p>
-    <p class="credit">Зургууд: Pinterest · Дөрвөн Арвайт (Instagram) · 3D: three.js</p>
-    <aside class="notes">
-      <p>«Монголд оёж чаддаг хүн олон, эсгэж чаддаг хүн цөөн. Uran бол Монгол хэл дээрх анхны эсгүүрийн вэб: зургаа оруулаад, өөрийн хэмжээгээр эсгүүрээ авна. Баярлалаа.»</p>
-      <p class="src">Вэб хаяг, холбоо барих мэдээллээ энд нэмж болно.</p>
-    </aside>
+  <!-- 14 · ТӨГСГӨЛ -->
+  <section class="slide clear finale" data-three="finale" data-cloth="#963D35" data-title="Баярлалаа">
+    <p class="closing rv" style="--d:.1s">Өв соёл хэрэглэгдэж, суралцагдаж байж<br />дараагийн үед дамждаг.</p>
+    <a class="wordmark rv" style="--d:.35s" href="https://uran-studio.vercel.app/" target="_blank" rel="noopener">Uran<span>.</span></a>
+    <a class="site-link rv" style="--d:.45s" href="https://uran-studio.vercel.app/" target="_blank" rel="noopener">uran-studio.vercel.app <i>↗</i></a>
+    <p class="tag rv" style="--d:.5s">Монгол хувцас урлах дижитал студи · Өвөөс урлахуй</p>
+    <p class="thanks rv" style="--d:.7s">Баярлалаа</p>
+    <p class="credit">Зураг: Дөрвөн Арвайт (@durvun_arvait_brand) · Pinterest · СУИС · 3D: three.js</p>
   </section>
+
+  <!-- 15 · ХАВСРАЛТ: ЭХ СУРВАЛЖ -->
+
 </div>
 
 <div class="nav">
   <button id="prev" aria-label="Өмнөх">←</button>
   <span class="count" id="count">1 / 12</span>
   <button id="next" aria-label="Дараах">→</button>
-  <button id="notesBtn" title="Илтгэгчийн тэмдэглэл (N)">N</button>
   <button id="fsBtn" title="Бүтэн дэлгэц (F)">⤢</button>
 </div>
 <div class="progressbar" id="bar"></div>
-<div id="notes"><h5>Илтгэгчийн тэмдэглэл</h5><div id="notesBody"></div></div>
+<div id="hee-trail" aria-hidden="true"></div>
 
 <script>
 /* ================= deck ================= */
@@ -898,8 +941,8 @@
   // size matrix (slide 08)
   const m = document.getElementById('matrix');
   const sizes = ['XS', 'S', 'M', 'L', 'XL'];
-  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c46a" stroke-width="1.6"><path d="M4 6h10l6 6-6 6H4z" stroke-dasharray="3 2"/><path d="M8 12h6"/></svg>';
-  m.innerHTML = '<span></span>' + sizes.map(s => `<span class="h">${s}</span>`).join('') +
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="1.6"><path d="M4 6h10l6 6-6 6H4z" stroke-dasharray="3 2"/><path d="M8 12h6"/></svg>';
+  if (m) m.innerHTML = '<span></span>' + sizes.map(s => `<span class="h">${s}</span>`).join('') +
     ['A', 'B', 'C'].map((r, ri) => `<span class="rowl">${r}</span>` +
       sizes.map((_, si) => `<span class="cell" style="--d:${(ri * 5 + si) * 0.06}s">${check}</span>`).join('')).join('');
 
@@ -934,8 +977,6 @@
     if (mx) mx.classList.toggle('lit', step >= 1);
     document.getElementById('count').textContent = `${cur + 1} / ${total}`;
     document.getElementById('bar').style.width = `${((cur + 1) / total) * 100}%`;
-    const n = s.querySelector('aside.notes');
-    document.getElementById('notesBody').innerHTML = n ? n.innerHTML : '';
     document.body.dataset.mode = s.dataset.three || 'none';
     const bgc = getComputedStyle(s).backgroundColor;
     if (bgc && bgc !== 'rgba(0, 0, 0, 0)') document.body.style.background = bgc;
@@ -967,7 +1008,6 @@
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(total - 1);
-    else if (e.key === 'n' || e.key === 'N') document.getElementById('notes').classList.toggle('open');
     else if (e.key === 'f' || e.key === 'F') toggleFs();
   });
   function toggleFs() {
@@ -981,7 +1021,6 @@
   });
   document.getElementById('next').onclick = next;
   document.getElementById('prev').onclick = prev;
-  document.getElementById('notesBtn').onclick = () => document.getElementById('notes').classList.toggle('open');
   document.getElementById('fsBtn').onclick = toggleFs;
 
   const h = parseInt(location.hash.slice(1), 10);
@@ -1210,7 +1249,9 @@ let ripple = 0, lastMove = 0;
 const ray = new THREE.Raycaster();
 let hovered = null;
 const rippleLocal = new THREE.Vector3(999, 999, 0);
-addEventListener('pointermove', e => {
+// 3D stays still when the pointer moves; the ornament trail below follows the pointer instead.
+const FOLLOW_POINTER = false;
+if (FOLLOW_POINTER) addEventListener('pointermove', e => {
   mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ripple = Math.min(1, ripple + 0.08);
   lastMove = performance.now();
@@ -1264,7 +1305,7 @@ function frame() {
   clothGeo.computeVertexNormals();
 
   // hover
-  if (pieces.length && mode !== 'none') {
+  if (FOLLOW_POINTER && pieces.length && mode !== 'none') {
     const hits = ray.intersectObjects(pieces.map(p => p.userData.mesh), false);
     hovered = hits.length ? hits[0].object.userData.holder : null;
   } else hovered = null;
@@ -1306,5 +1347,33 @@ window.__threeOk = true;
 document.body.classList.remove('no3d');
 frame();
 </script>
+<script>
+/* ================= хээ угалз trail ================= */
+(() => {
+  const layer = document.getElementById('hee-trail');
+  const ornaments = ['ulzii', 'ugalz'];
+  const colors = ['#c49a3a', '#b8262f', '#1f3f86', 'var(--gold-2)'];
+  const SPACING_PX = 110, MAX_ON_SCREEN = 10;
+  let lastX = -999, lastY = -999, index = 0;
+
+  addEventListener('pointermove', e => {
+    if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < SPACING_PX) return;
+    lastX = e.clientX; lastY = e.clientY;
+    if (layer.childElementCount >= MAX_ON_SCREEN) layer.firstElementChild.remove();
+
+    const ornament = ornaments[index % ornaments.length];
+    const size = ornament === 'ulzii' ? 34 + Math.random() * 14 : 44 + Math.random() * 16;
+    const turn = (Math.random() * 2 - 1) * 45;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = `<use href="#${ornament}" />`;
+    svg.style.cssText = `--x:${e.clientX}px;--y:${e.clientY}px;--sz:${size}px;--c:${colors[index % colors.length]};` +
+      `--r0:${turn - 40}deg;--r1:${turn}deg;--r2:${turn + 25}deg`;
+    svg.addEventListener('animationend', () => svg.remove());
+    layer.append(svg);
+    index++;
+  });
+})();
+</script>
+
 </body>
 </html>
